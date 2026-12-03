@@ -11,6 +11,7 @@ from llmpulse.api.bing_webmaster_tools_api import BingWebmasterToolsApi
 from llmpulse.api.collections_tags_api import CollectionsTagsApi
 from llmpulse.api.competitors_api import CompetitorsApi
 from llmpulse.api.custom_reports_api import CustomReportsApi
+from llmpulse.api.fact_check_api import FactCheckApi
 from llmpulse.api.geo_audits_api import GEOAuditsApi
 from llmpulse.api.geo_writer_api import GEOWriterApi
 from llmpulse.api.health_api import HealthApi
