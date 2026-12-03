@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **model** | **str** |  | [optional] 
 **collection_id** | **str** |  | [optional] 
 **country_code** | **str** |  | [optional] 
+**location_id** | **str** |  | [optional] 
 **language_code** | **str** |  | [optional] 
 **prompt** | **int** |  | [optional] 
 **brand_kind** | **str** |  | [optional] 

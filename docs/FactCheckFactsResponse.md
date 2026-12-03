@@ -7,9 +7,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **int** |  | 
 **enabled** | **bool** | Fact Check is on for the project. When false data is empty. | 
+**fact_sheet** | [**FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] 
 **filters** | [**FactCheckFactsResponseFilters**](FactCheckFactsResponseFilters.md) |  | [optional] 
 **max_facts** | **int** | The most facts that can be active at once | [optional] 
-**facts_status** | **str** | idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off | [optional] 
+**facts_status** | **str** | idle, building, ready or failed, as in GET /fact_check/summary; null while Fact Check is off and for a fact sheet | [optional] 
 **facts_refreshed_at** | **datetime** |  | [optional] 
 **total** | **int** |  | 
 **data** | [**List[FactCheckFact]**](FactCheckFact.md) |  | 

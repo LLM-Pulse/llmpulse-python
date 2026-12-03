@@ -11,7 +11,7 @@ Method | HTTP request | Description
 
 
 # **get_sentiment_tags**
-> SentimentTagsResponse get_sentiment_tags(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+> SentimentTagsResponse get_sentiment_tags(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
 
 Sentiment by tag (Growth plan or above)
 
@@ -54,6 +54,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     analysis = 'analysis_example' # str | One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -68,7 +69,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Sentiment by tag (Growth plan or above)
-        api_response = api_instance.get_sentiment_tags(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+        api_response = api_instance.get_sentiment_tags(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
         print("The response of SentimentsApi->get_sentiment_tags:\n")
         pprint(api_response)
     except Exception as e:
@@ -89,6 +90,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **analysis** | **str**| One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative | [optional] 
@@ -125,7 +127,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_sentiment_topics**
-> SentimentTopicsResponse get_sentiment_topics(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+> SentimentTopicsResponse get_sentiment_topics(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
 
 Sentiment by topic (Growth plan or above)
 
@@ -168,6 +170,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     analysis = 'analysis_example' # str | One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative (optional)
@@ -182,7 +185,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Sentiment by topic (Growth plan or above)
-        api_response = api_instance.get_sentiment_topics(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+        api_response = api_instance.get_sentiment_topics(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, analysis=analysis, topic=topic, query=query, brand=brand, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
         print("The response of SentimentsApi->get_sentiment_topics:\n")
         pprint(api_response)
     except Exception as e:
@@ -203,6 +206,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **analysis** | **str**| One sentiment level or a comma-separated list: very_positive, positive, neutral, negative, very_negative | [optional] 
@@ -320,7 +324,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_sentiment_records**
-> SentimentsResponse list_sentiment_records(project_id, competitor_id=competitor_id, brand_only=brand_only, analysis=analysis, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, var_from=var_from, to=to, page=page, per_page=per_page)
+> SentimentsResponse list_sentiment_records(project_id, competitor_id=competitor_id, brand_only=brand_only, analysis=analysis, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, var_from=var_from, to=to, page=page, per_page=per_page)
 
 List sentiment records (Growth plan or above)
 
@@ -363,6 +367,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     var_from = '2013-10-20T19:20:30+01:00' # datetime | Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. (optional)
     to = '2013-10-20T19:20:30+01:00' # datetime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. (optional)
@@ -371,7 +376,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # List sentiment records (Growth plan or above)
-        api_response = api_instance.list_sentiment_records(project_id, competitor_id=competitor_id, brand_only=brand_only, analysis=analysis, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, var_from=var_from, to=to, page=page, per_page=per_page)
+        api_response = api_instance.list_sentiment_records(project_id, competitor_id=competitor_id, brand_only=brand_only, analysis=analysis, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, var_from=var_from, to=to, page=page, per_page=per_page)
         print("The response of SentimentsApi->list_sentiment_records:\n")
         pprint(api_response)
     except Exception as e:
@@ -392,6 +397,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **var_from** | **datetime**| Start of the window. Sent alone, the window runs from it to the end of today. A from later than to, or a window longer than 1,500 days, returns 422 ERR_INVALID_PARAM. | [optional] 
  **to** | **datetime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. Sent without from, the window covers the 30 days that end on it. | [optional] 

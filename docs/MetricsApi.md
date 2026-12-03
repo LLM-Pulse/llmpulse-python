@@ -4,6 +4,7 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**get_location_metrics**](MetricsApi.md#get_location_metrics) | **GET** /metrics/locations | Per-location visibility metrics
 [**get_prompt_summary**](MetricsApi.md#get_prompt_summary) | **GET** /metrics/prompt_summary | Per-prompt metrics summary
 [**get_share_of_voice**](MetricsApi.md#get_share_of_voice) | **GET** /metrics/sov | Share of Voice
 [**get_summary**](MetricsApi.md#get_summary) | **GET** /metrics/summary | Aggregated metrics summary
@@ -11,8 +12,112 @@ Method | HTTP request | Description
 [**get_top_sources**](MetricsApi.md#get_top_sources) | **GET** /metrics/top_sources | Top cited sources
 
 
+# **get_location_metrics**
+> LocationMetricsResponse get_location_metrics(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, collection_ids=collection_ids, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, output=output)
+
+Per-location visibility metrics
+
+Per-location AI visibility comparison for every saved tracking location in the project. Returns Mention Rate, country baseline (matching unlocated prompts in the same country restricted to models that answered the location) and delta in percentage points, AI Visibility Score, average mention position, local leader (brand or active competitor on non_brand prompts only), models asked, and per-model breakdown. Supports flat and CSV output. Currently rolling out; accounts outside the rollout receive 403 ERR_INTEGRATION_UNAVAILABLE.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.location_metrics_response import LocationMetricsResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.MetricsApi(api_client)
+    project_id = 56 # int | Project ID
+    range = 56 # int | Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. (optional)
+    var_from = '2013-10-20T19:20:30+01:00' # datetime | Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. (optional)
+    to = '2013-10-20T19:20:30+01:00' # datetime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+    model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
+    collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
+    collection_ids = [56] # List[int] | Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids=12,15 (collection_ids[]=12&collection_ids[]=15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. (optional)
+    country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
+    language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
+    brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
+    output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+
+    try:
+        # Per-location visibility metrics
+        api_response = api_instance.get_location_metrics(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, collection_ids=collection_ids, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, output=output)
+        print("The response of MetricsApi->get_location_metrics:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling MetricsApi->get_location_metrics: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **int**| Project ID | 
+ **range** | **int**| Number of days to look back, today included. Required unless from is given, and from/to win when both are given: a request with neither range nor from, or a range that is not a plain positive number (even beside from/to), returns 422 ERR_INVALID_PARAM. | [optional] 
+ **var_from** | **datetime**| Start of the window, instead of range (to then defaults to the end of today). Required unless range is given. | [optional] 
+ **to** | **datetime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] 
+ **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | [optional] 
+ **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
+ **collection_ids** | [**List[int]**](int.md)| Tags (collections) to include at once, as a union: one ID or a comma-separated list, e.g. collection_ids&#x3D;12,15 (collection_ids[]&#x3D;12&amp;collection_ids[]&#x3D;15 is also accepted). Combines with collection_id. An ID outside the project returns 422 ERR_INVALID_PARAM. | [optional] 
+ **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
+ **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
+ **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
+ **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
+
+### Return type
+
+[**LocationMetricsResponse**](LocationMetricsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Per-location visibility metrics |  -  |
+**401** | Authentication failed |  -  |
+**403** | Access forbidden |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
 # **get_prompt_summary**
-> PromptSummaryResponse get_prompt_summary(project_id, range=range, var_from=var_from, to=to, breakdown=breakdown, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+> PromptSummaryResponse get_prompt_summary(project_id, range=range, var_from=var_from, to=to, breakdown=breakdown, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
 
 Per-prompt metrics summary
 
@@ -56,6 +161,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     prompt = 56 # int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
     prompt_type = 'prompt_type_example' # str | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -68,7 +174,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Per-prompt metrics summary
-        api_response = api_instance.get_prompt_summary(project_id, range=range, var_from=var_from, to=to, breakdown=breakdown, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+        api_response = api_instance.get_prompt_summary(project_id, range=range, var_from=var_from, to=to, breakdown=breakdown, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
         print("The response of MetricsApi->get_prompt_summary:\n")
         pprint(api_response)
     except Exception as e:
@@ -90,6 +196,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] 
  **prompt_type** | **str**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] 
@@ -123,7 +230,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_share_of_voice**
-> SovResponse get_share_of_voice(project_id, range=range, var_from=var_from, to=to, granularity=granularity, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, view=view, country_code=country_code, language_code=language_code, include_project=include_project)
+> SovResponse get_share_of_voice(project_id, range=range, var_from=var_from, to=to, granularity=granularity, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, view=view, country_code=country_code, location_id=location_id, language_code=language_code, include_project=include_project)
 
 Share of Voice
 
@@ -173,12 +280,13 @@ with llmpulse.ApiClient(configuration) as api_client:
     output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
     view = 'over_time' # str | Which Share of Voice projection to flatten. It applies only together with 'output'; an unknown value returns 422 ERR_INVALID_PARAM with or without it. 'over_time' (default) is one row per date and actor, 'current' the ranked snapshot, 'breakdown' the Top 4 plus Others. (optional) (default to 'over_time')
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     include_project = True # bool |  (optional) (default to True)
 
     try:
         # Share of Voice
-        api_response = api_instance.get_share_of_voice(project_id, range=range, var_from=var_from, to=to, granularity=granularity, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, view=view, country_code=country_code, language_code=language_code, include_project=include_project)
+        api_response = api_instance.get_share_of_voice(project_id, range=range, var_from=var_from, to=to, granularity=granularity, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, view=view, country_code=country_code, location_id=location_id, language_code=language_code, include_project=include_project)
         print("The response of MetricsApi->get_share_of_voice:\n")
         pprint(api_response)
     except Exception as e:
@@ -206,6 +314,7 @@ Name | Type | Description  | Notes
  **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
  **view** | **str**| Which Share of Voice projection to flatten. It applies only together with &#39;output&#39;; an unknown value returns 422 ERR_INVALID_PARAM with or without it. &#39;over_time&#39; (default) is one row per date and actor, &#39;current&#39; the ranked snapshot, &#39;breakdown&#39; the Top 4 plus Others. | [optional] [default to &#39;over_time&#39;]
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **include_project** | **bool**|  | [optional] [default to True]
 
@@ -231,7 +340,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_summary**
-> SummaryResponse get_summary(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, country_code=country_code, language_code=language_code, include_project=include_project)
+> SummaryResponse get_summary(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, country_code=country_code, location_id=location_id, language_code=language_code, include_project=include_project)
 
 Aggregated metrics summary
 
@@ -281,12 +390,13 @@ with llmpulse.ApiClient(configuration) as api_client:
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     include_project = True # bool |  (optional) (default to True)
 
     try:
         # Aggregated metrics summary
-        api_response = api_instance.get_summary(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, country_code=country_code, language_code=language_code, include_project=include_project)
+        api_response = api_instance.get_summary(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, output=output, country_code=country_code, location_id=location_id, language_code=language_code, include_project=include_project)
         print("The response of MetricsApi->get_summary:\n")
         pprint(api_response)
     except Exception as e:
@@ -314,6 +424,7 @@ Name | Type | Description  | Notes
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **include_project** | **bool**|  | [optional] [default to True]
 
@@ -342,7 +453,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_timeseries**
-> TimeseriesResponse get_timeseries(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, include_project=include_project, output=output)
+> TimeseriesResponse get_timeseries(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, include_project=include_project, output=output)
 
 Time-series metrics
 
@@ -388,6 +499,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     prompt = 56 # int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
     prompt_type = 'prompt_type_example' # str | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -397,7 +509,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Time-series metrics
-        api_response = api_instance.get_timeseries(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, include_project=include_project, output=output)
+        api_response = api_instance.get_timeseries(project_id, metrics=metrics, granularity=granularity, range=range, var_from=var_from, to=to, competitors=competitors, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, include_project=include_project, output=output)
         print("The response of MetricsApi->get_timeseries:\n")
         pprint(api_response)
     except Exception as e:
@@ -421,6 +533,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] 
  **prompt_type** | **str**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] 
@@ -454,7 +567,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_top_sources**
-> TopSourcesResponse get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
+> TopSourcesResponse get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
 
 Top cited sources
 
@@ -497,6 +610,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     prompt = 56 # int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
     prompt_type = 'prompt_type_example' # str | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -511,7 +625,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Top cited sources
-        api_response = api_instance.get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
+        api_response = api_instance.get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
         print("The response of MetricsApi->get_top_sources:\n")
         pprint(api_response)
     except Exception as e:
@@ -532,6 +646,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. The legacy values google-ai-mode and google-ai-overview are also accepted, as ai_mode and ai_overview. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] 
  **prompt_type** | **str**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] 

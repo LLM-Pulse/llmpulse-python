@@ -93,7 +93,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_owned_media_summary**
-> OwnedMediaSummaryResponse get_owned_media_summary(project_id, provider, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to)
+> OwnedMediaSummaryResponse get_owned_media_summary(project_id, provider, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to)
 
 Get an owned-media summary
 
@@ -134,6 +134,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     range = 56 # int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -142,7 +143,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Get an owned-media summary
-        api_response = api_instance.get_owned_media_summary(project_id, provider, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to)
+        api_response = api_instance.get_owned_media_summary(project_id, provider, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to)
         print("The response of OwnedMediaCommunitiesApi->get_owned_media_summary:\n")
         pprint(api_response)
     except Exception as e:
@@ -161,6 +162,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
@@ -192,7 +194,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_owned_media**
-> OwnedMediaListResponse list_owned_media(project_id, provider, page=page, per_page=per_page, view=view, store=store, owned=owned, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
+> OwnedMediaListResponse list_owned_media(project_id, provider, page=page, per_page=per_page, view=view, store=store, owned=owned, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
 
 List owned-media citations
 
@@ -238,6 +240,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     range = 56 # int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -247,7 +250,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # List owned-media citations
-        api_response = api_instance.list_owned_media(project_id, provider, page=page, per_page=per_page, view=view, store=store, owned=owned, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
+        api_response = api_instance.list_owned_media(project_id, provider, page=page, per_page=per_page, view=view, store=store, owned=owned, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
         print("The response of OwnedMediaCommunitiesApi->list_owned_media:\n")
         pprint(api_response)
     except Exception as e:
@@ -271,6 +274,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
@@ -302,7 +306,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_owned_media_citing_prompts**
-> OwnedMediaCitingPromptsResponse list_owned_media_citing_prompts(project_id, provider, page=page, per_page=per_page, url=url, profile=profile, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
+> OwnedMediaCitingPromptsResponse list_owned_media_citing_prompts(project_id, provider, page=page, per_page=per_page, url=url, profile=profile, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
 
 List the answers citing an owned-media item
 
@@ -347,6 +351,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     range = 56 # int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -356,7 +361,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # List the answers citing an owned-media item
-        api_response = api_instance.list_owned_media_citing_prompts(project_id, provider, page=page, per_page=per_page, url=url, profile=profile, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
+        api_response = api_instance.list_owned_media_citing_prompts(project_id, provider, page=page, per_page=per_page, url=url, profile=profile, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
         print("The response of OwnedMediaCommunitiesApi->list_owned_media_citing_prompts:\n")
         pprint(api_response)
     except Exception as e:
@@ -379,6 +384,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
@@ -411,7 +417,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_reddit_citations**
-> RedditResponse list_reddit_citations(project_id, page=page, per_page=per_page, view=view, subreddit=subreddit, author=author, status=status, owned=owned, brand=brand, order=order, direction=direction, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
+> RedditResponse list_reddit_citations(project_id, page=page, per_page=per_page, view=view, subreddit=subreddit, author=author, status=status, owned=owned, brand=brand, order=order, direction=direction, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
 
 List cited Reddit content
 
@@ -461,6 +467,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     range = 56 # int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
@@ -470,7 +477,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # List cited Reddit content
-        api_response = api_instance.list_reddit_citations(project_id, page=page, per_page=per_page, view=view, subreddit=subreddit, author=author, status=status, owned=owned, brand=brand, order=order, direction=direction, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
+        api_response = api_instance.list_reddit_citations(project_id, page=page, per_page=per_page, view=view, subreddit=subreddit, author=author, status=status, owned=owned, brand=brand, order=order, direction=direction, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, brand_kind=brand_kind, range=range, var_from=var_from, to=to, output=output)
         print("The response of OwnedMediaCommunitiesApi->list_reddit_citations:\n")
         pprint(api_response)
     except Exception as e:
@@ -498,6 +505,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 

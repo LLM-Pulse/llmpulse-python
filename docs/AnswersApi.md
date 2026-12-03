@@ -92,7 +92,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **list_answers**
-> AnswersResponse list_answers(project_id, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, mention_filter=mention_filter, citation_filter=citation_filter, competitors=competitors, var_from=var_from, to=to, page=page, per_page=per_page, query=query, no_result=no_result)
+> AnswersResponse list_answers(project_id, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, mention_filter=mention_filter, citation_filter=citation_filter, competitors=competitors, var_from=var_from, to=to, page=page, per_page=per_page, query=query, no_result=no_result)
 
 List AI responses
 
@@ -132,6 +132,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     model = 'model_example' # str | Filter by one AI model. It must be a model enabled for the API key's user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. (optional)
     collection_id = '12,34' # str | One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. (optional)
     country_code = 'country_code_example' # str | One ISO country code or a comma-separated list (e.g. US,GB,DE) (optional)
+    location_id = '812,none' # str | Filter by one or more saved location IDs (comma-separated) or \"none\" for prompts tracked for the whole country with no location. Omit to include all prompts. (optional)
     language_code = 'language_code_example' # str | One ISO language code or a comma-separated list (e.g. en,es,de) (optional)
     prompt = 56 # int | Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. (optional)
     prompt_type = 'prompt_type_example' # str | One prompt type or a comma-separated list: informational, navigational, commercial, transactional (optional)
@@ -148,7 +149,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # List AI responses
-        api_response = api_instance.list_answers(project_id, model=model, collection_id=collection_id, country_code=country_code, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, mention_filter=mention_filter, citation_filter=citation_filter, competitors=competitors, var_from=var_from, to=to, page=page, per_page=per_page, query=query, no_result=no_result)
+        api_response = api_instance.list_answers(project_id, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, mention_filter=mention_filter, citation_filter=citation_filter, competitors=competitors, var_from=var_from, to=to, page=page, per_page=per_page, query=query, no_result=no_result)
         print("The response of AnswersApi->list_answers:\n")
         pprint(api_response)
     except Exception as e:
@@ -166,6 +167,7 @@ Name | Type | Description  | Notes
  **model** | **str**| Filter by one AI model. It must be a model enabled for the API key&#39;s user: an unknown value, or a model the user has not enabled, returns 422 ERR_INVALID_PARAM with the valid values in the message. | [optional] 
  **collection_id** | **str**| One collection/tag ID or a comma-separated list of IDs. A query value is always a string on the wire, so it is typed as one: the previous integer-or-string union made generators emit a wrapper type they could not serialize. | [optional] 
  **country_code** | **str**| One ISO country code or a comma-separated list (e.g. US,GB,DE) | [optional] 
+ **location_id** | **str**| Filter by one or more saved location IDs (comma-separated) or \&quot;none\&quot; for prompts tracked for the whole country with no location. Omit to include all prompts. | [optional] 
  **language_code** | **str**| One ISO language code or a comma-separated list (e.g. en,es,de) | [optional] 
  **prompt** | **int**| Filter by prompt ID. An id that is not a plain positive number, or that names no prompt of the project, returns 422 ERR_INVALID_PARAM. | [optional] 
  **prompt_type** | **str**| One prompt type or a comma-separated list: informational, navigational, commercial, transactional | [optional] 

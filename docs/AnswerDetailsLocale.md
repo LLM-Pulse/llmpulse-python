@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **country_code** | **str** |  | [optional] 
 **language_code** | **str** |  | [optional] 
+**location** | [**TrackingLocation**](TrackingLocation.md) |  | [optional] 
 
 ## Example
 

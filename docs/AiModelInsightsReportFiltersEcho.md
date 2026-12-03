@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **to** | **datetime** |  | 
 **granularity** | **str** |  | 
 **country_code** | **str** | Comma-separated country codes | [optional] 
+**location_id** | **str** | Comma-separated location ids or none | [optional] 
 **language_code** | **str** | Comma-separated language codes | [optional] 
 **collection_id** | **str** | Comma-separated collection ids | [optional] 
 **prompt_type** | **str** | Comma-separated prompt types | [optional] 

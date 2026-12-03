@@ -9,6 +9,9 @@ Name | Type | Description | Notes
 **id** | **int** |  | 
 **prompt_id** | **int** |  | 
 **prompt_text** | **str** |  | 
+**location_id** | **int** | Saved tracking location ID of this answer&#39;s prompt, or null for country-level prompts | [optional] 
+**location_label** | **str** | Saved tracking location label of this answer&#39;s prompt, or null for country-level prompts | [optional] 
+**location_kind** | **str** | Saved tracking location kind (city, neighborhood or point), or null for country-level prompts | [optional] 
 **model** | **str** |  | 
 **executed_at** | **datetime** |  | 
 **duration_ms** | **float** | Milliseconds our pipeline spent processing the collected answer, rounded to one decimal place | 

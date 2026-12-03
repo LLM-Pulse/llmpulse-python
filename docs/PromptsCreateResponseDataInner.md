@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | [optional] 
 **raw_input** | **str** |  | [optional] 
+**location_id** | **int** |  | [optional] 
 **status** | **str** |  | [optional] 
 
 ## Example

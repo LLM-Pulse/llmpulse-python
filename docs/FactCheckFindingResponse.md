@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **status** | **str** |  | 
 **fixed_at** | **datetime** | When someone marked the source of the error fixed | [optional] 
 **project_id** | **int** |  | 
+**fact_sheet** | [**FactCheckSheetRef**](FactCheckSheetRef.md) |  | [optional] 
 **var_from** | **date** |  | [optional] 
 **to** | **date** |  | [optional] 
 **explanation** | **str** | Why the claim is wrong | [optional] 

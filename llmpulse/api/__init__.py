@@ -15,6 +15,7 @@ from llmpulse.api.fact_check_api import FactCheckApi
 from llmpulse.api.geo_audits_api import GEOAuditsApi
 from llmpulse.api.geo_writer_api import GEOWriterApi
 from llmpulse.api.health_api import HealthApi
+from llmpulse.api.locations_api import LocationsApi
 from llmpulse.api.mentions_citations_api import MentionsCitationsApi
 from llmpulse.api.metrics_api import MetricsApi
 from llmpulse.api.owned_media_communities_api import OwnedMediaCommunitiesApi

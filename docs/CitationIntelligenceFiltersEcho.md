@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **prompt** | **int** | The prompt id filter | [optional] 
 **brand_kind** | **str** |  | [optional] 
 **country_code** | **str** |  | [optional] 
+**location_id** | **str** |  | [optional] 
 **language_code** | **str** |  | [optional] 
 **var_from** | **str** | As given | [optional] 
 **to** | **str** | As given | [optional] 
