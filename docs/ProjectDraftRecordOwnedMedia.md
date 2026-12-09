@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **instagram_profile_url** | **str** |  | [optional] 
 **facebook_page_url** | **str** |  | [optional] 
 **tiktok_profile_url** | **str** |  | [optional] 
+**x_profile_url** | **str** |  | [optional] 
+**threads_profile_url** | **str** |  | [optional] 
 **app_store_url** | **str** |  | [optional] 
 **google_play_url** | **str** |  | [optional] 
 

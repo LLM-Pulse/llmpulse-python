@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **tiktok_profile_url** | **str** |  | [optional] 
 **app_store_url** | **str** |  | [optional] 
 **google_play_url** | **str** |  | [optional] 
+**owned_media** | [**UpdateProjectDraftRequestOwnedMedia**](UpdateProjectDraftRequestOwnedMedia.md) |  | [optional] 
 **suggest** | **bool** |  | [optional] [default to True]
 
 ## Example

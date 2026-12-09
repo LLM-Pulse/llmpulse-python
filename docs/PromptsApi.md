@@ -10,7 +10,6 @@ Method | HTTP request | Description
 [**delete_prompt**](PromptsApi.md#delete_prompt) | **DELETE** /prompts/{id} | Delete a prompt
 [**get_prompt_generation**](PromptsApi.md#get_prompt_generation) | **GET** /prompt_generations/{id} | Get a prompt generation run
 [**import_prompts**](PromptsApi.md#import_prompts) | **POST** /prompts/import | Import prompts
-[**import_prompts_file**](PromptsApi.md#import_prompts_file) | **POST** /prompts/import_file | Import prompts from a file
 [**list_prompt_executions**](PromptsApi.md#list_prompt_executions) | **GET** /dimensions/prompt_executions | List prompt executions
 [**list_prompts**](PromptsApi.md#list_prompts) | **GET** /dimensions/prompts | List prompts
 [**list_query_fan_outs**](PromptsApi.md#list_query_fan_outs) | **GET** /dimensions/query_fan_outs | List query fan-out
@@ -507,90 +506,6 @@ Name | Type | Description  | Notes
 **200** | Nothing new was created (every row was a duplicate) |  -  |
 **201** | Prompts imported |  -  |
 **403** | API key lacks write permission |  -  |
-**404** | Resource not found |  -  |
-**422** | Invalid parameters |  -  |
-
-[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
-
-# **import_prompts_file**
-> PromptsImportFileResponse import_prompts_file(project_id, file)
-
-Import prompts from a file
-
-Not available yet: until file imports are enabled, the call returns ERR_INTEGRATION_UNAVAILABLE (403). The app's CSV import with the file itself: a multipart/form-data body with project_id and the file as a part named file, a CSV or an .xlsx workbook (its first sheet) of up to 5 MB and 10,000 rows. The file is recognized by its bytes, never by its name or declared type, and formulas are never evaluated: a cell gives the value its spreadsheet saved. The columns are those of the app's import: prompt, then optional country, language and tags (separated by | or ,), under a header row or in that order; country and language take codes or names and default to the project's. Duplicates are skipped and existing prompts still get the row's tags. As in the app, the prompt limits count only the new prompts: when they would exceed the project or the plan, the call returns ERR_LIMIT_REACHED and imports nothing, so a full account can still tag the prompts it holds. A file that cannot be read returns ERR_INVALID_PARAM with error.meta.reason file_missing, file_empty or file_too_large, or a message naming the problem; rows that cannot be imported come back in row_errors, among them a row that would add a new prompt over 2,000 bytes. The MCP tool import_prompts_file takes the same file through the MCP files extension, so its rows never pass through the conversation. `tracked`, `warning` and `first_runs_wait_until` read as on POST /prompts/import. Requires a `read_write` scope API key and, for team members, create access to Prompts.
-
-### Example
-
-* Bearer Authentication (BearerAuth):
-
-```python
-import llmpulse
-from llmpulse.models.prompts_import_file_response import PromptsImportFileResponse
-from llmpulse.rest import ApiException
-from pprint import pprint
-
-# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
-# See configuration.py for a list of all supported configuration parameters.
-configuration = llmpulse.Configuration(
-    host = "https://api.llmpulse.ai/api/v1"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure Bearer authorization: BearerAuth
-configuration = llmpulse.Configuration(
-    access_token = os.environ["BEARER_TOKEN"]
-)
-
-# Enter a context with an instance of the API client
-with llmpulse.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = llmpulse.PromptsApi(api_client)
-    project_id = 56 # int | 
-    file = None # bytes | A CSV or .xlsx file (its first sheet is read) of up to 5 MB and 10,000 rows, with the columns of the app's CSV import
-
-    try:
-        # Import prompts from a file
-        api_response = api_instance.import_prompts_file(project_id, file)
-        print("The response of PromptsApi->import_prompts_file:\n")
-        pprint(api_response)
-    except Exception as e:
-        print("Exception when calling PromptsApi->import_prompts_file: %s\n" % e)
-```
-
-
-
-### Parameters
-
-
-Name | Type | Description  | Notes
-------------- | ------------- | ------------- | -------------
- **project_id** | **int**|  | 
- **file** | **bytes**| A CSV or .xlsx file (its first sheet is read) of up to 5 MB and 10,000 rows, with the columns of the app&#39;s CSV import | 
-
-### Return type
-
-[**PromptsImportFileResponse**](PromptsImportFileResponse.md)
-
-### Authorization
-
-[BearerAuth](../README.md#BearerAuth)
-
-### HTTP request headers
-
- - **Content-Type**: multipart/form-data
- - **Accept**: application/json
-
-### HTTP response details
-
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-**200** | Nothing new was created (every row was a duplicate) |  -  |
-**201** | Prompts imported |  -  |
-**403** | File imports are not available until they are enabled (ERR_INTEGRATION_UNAVAILABLE). Writes with a read-only key answer ERR_INSUFFICIENT_SCOPE, and a team member without the permission ERR_INSUFFICIENT_PERMISSION, with the same status |  -  |
 **404** | Resource not found |  -  |
 **422** | Invalid parameters |  -  |
 
