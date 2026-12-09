@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **impressions** | **int** |  | [optional] 
 **clicks** | **int** |  | [optional] 
 **ctr** | **float** | 0..1 fraction | [optional] 
-**position** | **float** | Impression-weighted average position | [optional] 
+**position** | **float** | Impression-weighted average position (null when Google omits position, such as scope&#x3D;generativeAi, discover or googleNews) | [optional] 
 
 ## Example
 

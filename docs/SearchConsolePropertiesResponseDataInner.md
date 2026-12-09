@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **name** | **str** |  | [optional] 
 **primary** | **bool** | The property read when the property parameter is omitted | [optional] 
 **type** | **str** |  | [optional] 
+**platform** | **str** | Present for platform properties (sc-creator-profile:...) | [optional] 
+**handle** | **str** | Present for platform properties when Google reports an account handle | [optional] 
 **status** | **str** |  | [optional] 
 **last_synced_at** | **datetime** |  | [optional] 
 

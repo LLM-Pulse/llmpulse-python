@@ -11,10 +11,11 @@ Name | Type | Description | Notes
 **page** | **str** |  | [optional] 
 **query** | **str** |  | [optional] 
 **search_appearance** | **str** |  | [optional] 
+**branded_classification** | **str** |  | [optional] 
 **impressions** | **int** |  | [optional] 
 **clicks** | **int** |  | [optional] 
 **ctr** | **float** | 0..1 fraction | [optional] 
-**position** | **float** | Impression-weighted average position | [optional] 
+**position** | **float** | Impression-weighted average position (null when Google omits position) | [optional] 
 **var_property** | **str** | Present when grouped by property | [optional] 
 
 ## Example
