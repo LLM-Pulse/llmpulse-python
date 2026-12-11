@@ -18,6 +18,7 @@ from llmpulse.api.health_api import HealthApi
 from llmpulse.api.locations_api import LocationsApi
 from llmpulse.api.mentions_citations_api import MentionsCitationsApi
 from llmpulse.api.metrics_api import MetricsApi
+from llmpulse.api.on_demand_api_api import OnDemandAPIApi
 from llmpulse.api.owned_media_communities_api import OwnedMediaCommunitiesApi
 from llmpulse.api.projects_api import ProjectsApi
 from llmpulse.api.prompts_api import PromptsApi
