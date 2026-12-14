@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **dsl_source** | **str** |  | [optional] 
 **segments** | [**List[UrlSegmentationPreviewSegment]**](UrlSegmentationPreviewSegment.md) |  | [optional] 
 **unmatched_urls** | [**List[UrlSegmentationSampleUrl]**](UrlSegmentationSampleUrl.md) |  | [optional] 
+**suggested_additions** | [**List[UrlSegmentationSuggestedAddition]**](UrlSegmentationSuggestedAddition.md) | Present when suggest_unmatched&#x3D;true; validated additive AI rule suggestions covering unmatched URLs. | [optional] 
 **request_id** | **str** |  | [optional] 
 
 ## Example

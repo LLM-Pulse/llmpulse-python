@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **dsl_source** | **str** |  | [optional] 
 **strip_www** | **bool** |  | [optional] [default to True]
 **other_label** | **str** |  | [optional] 
+**suggest_unmatched** | **bool** | When true, generates validated additive AI rule suggestions covering unmatched URLs while keeping existing rules intact. | [optional] [default to False]
 
 ## Example
 

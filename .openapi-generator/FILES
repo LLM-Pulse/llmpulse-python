@@ -571,6 +571,7 @@ docs/UrlSegmentationPreviewResponse.md
 docs/UrlSegmentationPreviewSegment.md
 docs/UrlSegmentationRule.md
 docs/UrlSegmentationSampleUrl.md
+docs/UrlSegmentationSuggestedAddition.md
 docs/UrlSegmentationUpdateRequest.md
 docs/UrlSegmentationsListResponse.md
 docs/WebAnalyticsQueryResponse.md
@@ -1153,6 +1154,7 @@ llmpulse/models/url_segmentation_preview_response.py
 llmpulse/models/url_segmentation_preview_segment.py
 llmpulse/models/url_segmentation_rule.py
 llmpulse/models/url_segmentation_sample_url.py
+llmpulse/models/url_segmentation_suggested_addition.py
 llmpulse/models/url_segmentation_update_request.py
 llmpulse/models/url_segmentations_list_response.py
 llmpulse/models/web_analytics_query_response.py
