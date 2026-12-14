@@ -153,6 +153,7 @@ docs/CollectionUpdateResponse.md
 docs/CollectionUpdateResponseCollection.md
 docs/CollectionsResponse.md
 docs/CollectionsTagsApi.md
+docs/CompareSiteCrawls200Response.md
 docs/Competitor.md
 docs/CompetitorCitationRecord.md
 docs/CompetitorCitationsResponse.md
@@ -168,6 +169,8 @@ docs/CompetitorSuggestionsResponse.md
 docs/CompetitorUpdateResponse.md
 docs/CompetitorUpdateResponseCompetitor.md
 docs/CompetitorsApi.md
+docs/ControlSiteCrawl200Response.md
+docs/ControlSiteCrawlRequest.md
 docs/CreateAnnotationRequest.md
 docs/CreateApiKey201Response.md
 docs/CreateApiKeyRequest.md
@@ -179,6 +182,10 @@ docs/CreateOnDemandBatchRequestCompetitorsInner.md
 docs/CreateOnDemandBatchRequestLocation.md
 docs/CreateProjectDraftRequest.md
 docs/CreateReputationReportRequest.md
+docs/CreateSiteCrawlExport201Response.md
+docs/CreateSiteCrawlExportRequest.md
+docs/CreateSiteCrawlExtraction201Response.md
+docs/CreateSiteCrawlExtractionRequest.md
 docs/CreateTeamInvitation201Response.md
 docs/CreateTeamInvitationRequest.md
 docs/CreateTechnicalGeoReportsRequest.md
@@ -195,6 +202,7 @@ docs/CustomReportWidget.md
 docs/CustomReportWidgetRef.md
 docs/CustomReportsApi.md
 docs/CustomReportsResponse.md
+docs/DeleteSiteCrawlExtraction200Response.md
 docs/DeleteWebhook200Response.md
 docs/FactCheckApi.md
 docs/FactCheckFact.md
@@ -253,7 +261,16 @@ docs/GetOnDemandBatch200Response.md
 docs/GetOnDemandBatchResults200Response.md
 docs/GetOnDemandCredits200Response.md
 docs/GetOnDemandCredits200ResponseModelsInner.md
+docs/GetSiteCrawl200Response.md
+docs/GetSiteCrawlInlinks200Response.md
+docs/GetSiteCrawlIssues200Response.md
+docs/GetSiteCrawlLiveTelemetry200Response.md
+docs/GetSiteCrawlLogsJoin200Response.md
+docs/GetSiteCrawlPageContent200Response.md
+docs/GetSiteCrawlSegments200Response.md
+docs/GetSiteCrawlStructure200Response.md
 docs/HealthApi.md
+docs/InspectSiteCrawlUrl200Response.md
 docs/IntelligenceTask.md
 docs/IntelligenceTaskCreateRequest.md
 docs/IntelligenceTaskProduct.md
@@ -267,6 +284,8 @@ docs/ListApiKeys200Response.md
 docs/ListCompetitors200Response.md
 docs/ListOnDemandBatches200Response.md
 docs/ListProjects200Response.md
+docs/ListSiteCrawlExtractions200Response.md
+docs/ListSiteCrawls200Response.md
 docs/ListTeamInvitations200Response.md
 docs/ListTeamMembers200Response.md
 docs/ListWebhooks200Response.md
@@ -388,6 +407,8 @@ docs/PromptsResponse.md
 docs/QueryFanOutRow.md
 docs/QueryFanOutsResponse.md
 docs/QuerySearchConsoleRequest.md
+docs/QuerySiteCrawlUrls200Response.md
+docs/QuerySiteCrawlUrlsRequest.md
 docs/QueryWebAnalyticsRequest.md
 docs/RecommendationDetailResponse.md
 docs/RecommendationDetailResponseItemCounts.md
@@ -414,6 +435,7 @@ docs/ReputationReportsResponse.md
 docs/ReputationStudiesApi.md
 docs/RevokeApiKey200Response.md
 docs/RevokeTeamInvitation200Response.md
+docs/RunSiteCrawlExtractions200Response.md
 docs/SampleWebhookPayloads200Response.md
 docs/SampleWebhookPayloads200ResponseDataInner.md
 docs/SearchConsoleAiComparisonPageRow.md
@@ -478,6 +500,7 @@ docs/ShoppingAdsApi.md
 docs/ShoppingResponse.md
 docs/ShoppingRow.md
 docs/ShoppingTotals.md
+docs/SiteCrawlerApi.md
 docs/SourceRecord.md
 docs/SourcesCitationIntelligenceApi.md
 docs/SourcesResponse.md
@@ -488,6 +511,9 @@ docs/SovResponseOthersInner.md
 docs/SovResponseOverTimeInner.md
 docs/SovResponsePeriodsInner.md
 docs/SovResponseSample.md
+docs/StartSiteCrawl200Response.md
+docs/StartSiteCrawl201Response.md
+docs/StartSiteCrawlRequest.md
 docs/StoreConnectionResponse.md
 docs/StoreConnectionResponseAccount.md
 docs/StoreConnectionResponseCandidatesInner.md
@@ -607,6 +633,7 @@ llmpulse/api/reputation_studies_api.py
 llmpulse/api/search_console_api.py
 llmpulse/api/sentiments_api.py
 llmpulse/api/shopping_ads_api.py
+llmpulse/api/site_crawler_api.py
 llmpulse/api/sources_citation_intelligence_api.py
 llmpulse/api/store_integrations_api.py
 llmpulse/api/team_api.py
@@ -758,6 +785,7 @@ llmpulse/models/collection_delete_response.py
 llmpulse/models/collection_update_response.py
 llmpulse/models/collection_update_response_collection.py
 llmpulse/models/collections_response.py
+llmpulse/models/compare_site_crawls200_response.py
 llmpulse/models/competitor.py
 llmpulse/models/competitor_citation_record.py
 llmpulse/models/competitor_citations_response.py
@@ -772,6 +800,8 @@ llmpulse/models/competitor_suggestion.py
 llmpulse/models/competitor_suggestions_response.py
 llmpulse/models/competitor_update_response.py
 llmpulse/models/competitor_update_response_competitor.py
+llmpulse/models/control_site_crawl200_response.py
+llmpulse/models/control_site_crawl_request.py
 llmpulse/models/create_annotation_request.py
 llmpulse/models/create_api_key201_response.py
 llmpulse/models/create_api_key_request.py
@@ -783,6 +813,10 @@ llmpulse/models/create_on_demand_batch_request_competitors_inner.py
 llmpulse/models/create_on_demand_batch_request_location.py
 llmpulse/models/create_project_draft_request.py
 llmpulse/models/create_reputation_report_request.py
+llmpulse/models/create_site_crawl_export201_response.py
+llmpulse/models/create_site_crawl_export_request.py
+llmpulse/models/create_site_crawl_extraction201_response.py
+llmpulse/models/create_site_crawl_extraction_request.py
 llmpulse/models/create_team_invitation201_response.py
 llmpulse/models/create_team_invitation_request.py
 llmpulse/models/create_technical_geo_reports_request.py
@@ -798,6 +832,7 @@ llmpulse/models/custom_report_summary.py
 llmpulse/models/custom_report_widget.py
 llmpulse/models/custom_report_widget_ref.py
 llmpulse/models/custom_reports_response.py
+llmpulse/models/delete_site_crawl_extraction200_response.py
 llmpulse/models/delete_webhook200_response.py
 llmpulse/models/fact_check_fact.py
 llmpulse/models/fact_check_facts_response.py
@@ -853,6 +888,15 @@ llmpulse/models/get_on_demand_batch200_response.py
 llmpulse/models/get_on_demand_batch_results200_response.py
 llmpulse/models/get_on_demand_credits200_response.py
 llmpulse/models/get_on_demand_credits200_response_models_inner.py
+llmpulse/models/get_site_crawl200_response.py
+llmpulse/models/get_site_crawl_inlinks200_response.py
+llmpulse/models/get_site_crawl_issues200_response.py
+llmpulse/models/get_site_crawl_live_telemetry200_response.py
+llmpulse/models/get_site_crawl_logs_join200_response.py
+llmpulse/models/get_site_crawl_page_content200_response.py
+llmpulse/models/get_site_crawl_segments200_response.py
+llmpulse/models/get_site_crawl_structure200_response.py
+llmpulse/models/inspect_site_crawl_url200_response.py
 llmpulse/models/intelligence_task.py
 llmpulse/models/intelligence_task_create_request.py
 llmpulse/models/intelligence_task_product.py
@@ -866,6 +910,8 @@ llmpulse/models/list_api_keys200_response.py
 llmpulse/models/list_competitors200_response.py
 llmpulse/models/list_on_demand_batches200_response.py
 llmpulse/models/list_projects200_response.py
+llmpulse/models/list_site_crawl_extractions200_response.py
+llmpulse/models/list_site_crawls200_response.py
 llmpulse/models/list_team_invitations200_response.py
 llmpulse/models/list_team_members200_response.py
 llmpulse/models/list_webhooks200_response.py
@@ -980,6 +1026,8 @@ llmpulse/models/prompts_response.py
 llmpulse/models/query_fan_out_row.py
 llmpulse/models/query_fan_outs_response.py
 llmpulse/models/query_search_console_request.py
+llmpulse/models/query_site_crawl_urls200_response.py
+llmpulse/models/query_site_crawl_urls_request.py
 llmpulse/models/query_web_analytics_request.py
 llmpulse/models/recommendation_detail_response.py
 llmpulse/models/recommendation_detail_response_item_counts.py
@@ -1004,6 +1052,7 @@ llmpulse/models/reputation_report_summary.py
 llmpulse/models/reputation_reports_response.py
 llmpulse/models/revoke_api_key200_response.py
 llmpulse/models/revoke_team_invitation200_response.py
+llmpulse/models/run_site_crawl_extractions200_response.py
 llmpulse/models/sample_webhook_payloads200_response.py
 llmpulse/models/sample_webhook_payloads200_response_data_inner.py
 llmpulse/models/search_console_ai_comparison_page_row.py
@@ -1074,6 +1123,9 @@ llmpulse/models/sov_response_others_inner.py
 llmpulse/models/sov_response_over_time_inner.py
 llmpulse/models/sov_response_periods_inner.py
 llmpulse/models/sov_response_sample.py
+llmpulse/models/start_site_crawl200_response.py
+llmpulse/models/start_site_crawl201_response.py
+llmpulse/models/start_site_crawl_request.py
 llmpulse/models/store_connection_response.py
 llmpulse/models/store_connection_response_account.py
 llmpulse/models/store_connection_response_candidates_inner.py

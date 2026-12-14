@@ -27,6 +27,7 @@ from llmpulse.api.reputation_studies_api import ReputationStudiesApi
 from llmpulse.api.search_console_api import SearchConsoleApi
 from llmpulse.api.sentiments_api import SentimentsApi
 from llmpulse.api.shopping_ads_api import ShoppingAdsApi
+from llmpulse.api.site_crawler_api import SiteCrawlerApi
 from llmpulse.api.sources_citation_intelligence_api import SourcesCitationIntelligenceApi
 from llmpulse.api.store_integrations_api import StoreIntegrationsApi
 from llmpulse.api.team_api import TeamApi
