@@ -4,19 +4,190 @@ All URIs are relative to *https://api.llmpulse.ai/api/v1*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**get_agent_traffic**](AIAgentTrafficApi.md#get_agent_traffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above, Beta)
+[**create_url_segmentation**](AIAgentTrafficApi.md#create_url_segmentation) | **POST** /url_segmentations | Create a Shared URL Segmentation (Scale plan or above)
+[**delete_url_segmentation**](AIAgentTrafficApi.md#delete_url_segmentation) | **DELETE** /url_segmentations/{id} | Delete a Shared URL Segmentation (Scale plan or above)
+[**get_agent_traffic**](AIAgentTrafficApi.md#get_agent_traffic) | **GET** /metrics/agent_traffic | AI bot crawler traffic (Scale plan or above)
+[**get_agent_traffic_segments**](AIAgentTrafficApi.md#get_agent_traffic_segments) | **GET** /agent_traffic/segments | Segmented AI bot &amp; crawler traffic (Scale plan or above)
 [**get_ai_traffic**](AIAgentTrafficApi.md#get_ai_traffic) | **GET** /metrics/ai_traffic | AI referral traffic (Scale plan or above)
 [**get_web_analytics_schema**](AIAgentTrafficApi.md#get_web_analytics_schema) | **GET** /web_analytics/schema | Web analytics query format (Growth+)
 [**list_agent_bots**](AIAgentTrafficApi.md#list_agent_bots) | **GET** /dimensions/agent_bots | AI bot catalog (Scale plan or above)
+[**list_agent_traffic_urls**](AIAgentTrafficApi.md#list_agent_traffic_urls) | **GET** /agent_traffic/urls | Per-URL AI bot &amp; crawler traffic (Scale plan or above)
+[**list_url_segmentations**](AIAgentTrafficApi.md#list_url_segmentations) | **GET** /url_segmentations | List Shared URL Segmentations (Scale plan or above)
+[**preview_url_segmentation**](AIAgentTrafficApi.md#preview_url_segmentation) | **POST** /url_segmentations/preview | Preview Shared URL Segmentation rules (Scale plan or above)
 [**query_web_analytics**](AIAgentTrafficApi.md#query_web_analytics) | **POST** /web_analytics/query | Live web analytics query (Growth+)
+[**update_url_segmentation**](AIAgentTrafficApi.md#update_url_segmentation) | **PATCH** /url_segmentations/{id} | Update a Shared URL Segmentation (Scale plan or above)
 
+
+# **create_url_segmentation**
+> UrlSegmentationMutationResponse create_url_segmentation(url_segmentation_create_request)
+
+Create a Shared URL Segmentation (Scale plan or above)
+
+Creates a Shared URL Segmentation dimension for a project from either structured rules or Segment Language DSL (dsl_source). Self-Serve plans (Scale through Partner++) support 1 dimension with up to 20 rules; Enterprise supports up to 10 dimensions with 50 rules each. Exceeding the dimension cap returns 422 ERR_LIMIT_REACHED. Requires a read_write API key, the Scale plan or above, and Project Settings update permission for team members.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.url_segmentation_create_request import UrlSegmentationCreateRequest
+from llmpulse.models.url_segmentation_mutation_response import UrlSegmentationMutationResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    url_segmentation_create_request = llmpulse.UrlSegmentationCreateRequest() # UrlSegmentationCreateRequest | 
+
+    try:
+        # Create a Shared URL Segmentation (Scale plan or above)
+        api_response = api_instance.create_url_segmentation(url_segmentation_create_request)
+        print("The response of AIAgentTrafficApi->create_url_segmentation:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->create_url_segmentation: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **url_segmentation_create_request** | [**UrlSegmentationCreateRequest**](UrlSegmentationCreateRequest.md)|  | 
+
+### Return type
+
+[**UrlSegmentationMutationResponse**](UrlSegmentationMutationResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Created URL segmentation dimension |  -  |
+**403** | API key lacks write permission |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **delete_url_segmentation**
+> UrlSegmentationDeleteResponse delete_url_segmentation(project_id, id)
+
+Delete a Shared URL Segmentation (Scale plan or above)
+
+Deletes a Shared URL Segmentation dimension and its rules irreversibly. Underlying bot logs are not affected. Requires a read_write API key, the Scale plan or above, and Project Settings update permission for team members.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.url_segmentation_delete_response import UrlSegmentationDeleteResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    project_id = 56 # int | Project ID
+    id = 56 # int | Dimension ID
+
+    try:
+        # Delete a Shared URL Segmentation (Scale plan or above)
+        api_response = api_instance.delete_url_segmentation(project_id, id)
+        print("The response of AIAgentTrafficApi->delete_url_segmentation:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->delete_url_segmentation: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **int**| Project ID | 
+ **id** | **int**| Dimension ID | 
+
+### Return type
+
+[**UrlSegmentationDeleteResponse**](UrlSegmentationDeleteResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Deleted URL segmentation dimension |  -  |
+**403** | API key lacks write permission |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_agent_traffic**
 > AgentTrafficResponse get_agent_traffic(project_id, range=range, var_from=var_from, to=to, bot=bot, company=company, group_by=group_by, granularity=granularity)
 
-AI bot crawler traffic (Scale plan or above, Beta)
+AI bot crawler traffic (Scale plan or above)
 
-Aggregated AI bot traffic hitting the project's origin server (GPTBot, PerplexityBot, ClaudeBot, OAI-SearchBot, Google-Extended, etc.). Sourced from Cloudflare or CSV uploads. Requires the Scale plan; lower tiers receive ERR_PLAN_REQUIRED. A range below 1, or a window whose from is later than its to, returns ERR_INVALID_PARAM.
+Aggregated AI bot and search crawler traffic hitting the project's origin server (Googlebot, OAI-SearchBot, GPTBot, PerplexityBot, ClaudeBot, Google-Extended, etc.). Sourced from Cloudflare, Bunny CDN, log drains, S3/CloudFront, EU R2 Dropzone, or log uploads. Requires the Scale plan or above; lower tiers receive ERR_PLAN_REQUIRED. Self-Serve plans (Scale through Partner++) return Googlebot and OAI-SearchBot over the last 14 days, while Enterprise unlocks all 47 bots and up to 180 days. A range below 1, or a window whose from is later than its to, returns ERR_INVALID_PARAM.
 
 ### Example
 
@@ -58,7 +229,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     granularity = 'granularity_example' # str |  (optional)
 
     try:
-        # AI bot crawler traffic (Scale plan or above, Beta)
+        # AI bot crawler traffic (Scale plan or above)
         api_response = api_instance.get_agent_traffic(project_id, range=range, var_from=var_from, to=to, bot=bot, company=company, group_by=group_by, granularity=granularity)
         print("The response of AIAgentTrafficApi->get_agent_traffic:\n")
         pprint(api_response)
@@ -101,6 +272,113 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Agent traffic data |  -  |
 **403** | Endpoint requires a higher plan tier |  -  |
+**422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **get_agent_traffic_segments**
+> AgentTrafficSegmentsResponse get_agent_traffic_segments(project_id, range=range, var_from=var_from, to=to, dimension=dimension, bot=bot, company=company, host=host, path=path, path_match=path_match, status=status, verified_only=verified_only, active_pages_only=active_pages_only, output=output)
+
+Segmented AI bot & crawler traffic (Scale plan or above)
+
+Aggregated AI bot and search crawler traffic grouped by a project's Shared URL Segmentation dimension. Returns requests, unique URL count, 4xx/5xx errors, bytes, average TTFB, and traffic/URL shares per segment (including __other__). When the project has no shared dimension configured, dimension is null and data is empty. Supports output=flat and output=csv. Requires the Scale plan or above and a connected or imported agent traffic source.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.agent_traffic_segments_response import AgentTrafficSegmentsResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    project_id = 56 # int | Project ID
+    range = 56 # int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
+    var_from = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+    to = '2013-10-20T19:20:30+01:00' # datetime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+    dimension = 'dimension_example' # str | Shared URL segmentation dimension slug (defaults to the project's primary shared dimension). (optional)
+    bot = 'bot_example' # str | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot, claudebot, perplexitybot). (optional)
+    company = 'company_example' # str | Filter by bot company (e.g. openai, anthropic, google, perplexity). (optional)
+    host = 'host_example' # str | Filter by exact host. (optional)
+    path = 'path_example' # str | Filter by URL path (substring match by default; exact match when path_match=exact). (optional)
+    path_match = 'contains' # str | How to match the path filter. (optional) (default to 'contains')
+    status = 'status_example' # str | Filter to URLs with hits in a specific HTTP status class. (optional)
+    verified_only = False # bool | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). (optional) (default to False)
+    active_pages_only = False # bool | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). (optional) (default to False)
+    output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+
+    try:
+        # Segmented AI bot & crawler traffic (Scale plan or above)
+        api_response = api_instance.get_agent_traffic_segments(project_id, range=range, var_from=var_from, to=to, dimension=dimension, bot=bot, company=company, host=host, path=path, path_match=path_match, status=status, verified_only=verified_only, active_pages_only=active_pages_only, output=output)
+        print("The response of AIAgentTrafficApi->get_agent_traffic_segments:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->get_agent_traffic_segments: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **int**| Project ID | 
+ **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
+ **var_from** | **datetime**|  | [optional] 
+ **to** | **datetime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] 
+ **dimension** | **str**| Shared URL segmentation dimension slug (defaults to the project&#39;s primary shared dimension). | [optional] 
+ **bot** | **str**| Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot, claudebot, perplexitybot). | [optional] 
+ **company** | **str**| Filter by bot company (e.g. openai, anthropic, google, perplexity). | [optional] 
+ **host** | **str**| Filter by exact host. | [optional] 
+ **path** | **str**| Filter by URL path (substring match by default; exact match when path_match&#x3D;exact). | [optional] 
+ **path_match** | **str**| How to match the path filter. | [optional] [default to &#39;contains&#39;]
+ **status** | **str**| Filter to URLs with hits in a specific HTTP status class. | [optional] 
+ **verified_only** | **bool**| Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [optional] [default to False]
+ **active_pages_only** | **bool**| Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [optional] [default to False]
+ **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
+
+### Return type
+
+[**AgentTrafficSegmentsResponse**](AgentTrafficSegmentsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Agent traffic breakdown by URL segment |  -  |
+**403** | Endpoint requires a higher plan tier |  -  |
+**404** | Resource not found |  -  |
 **422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -282,7 +560,7 @@ Name | Type | Description  | Notes
 
 AI bot catalog (Scale plan or above)
 
-Static catalog of AI bots that Agent Analytics can identify. Useful for rendering filter UIs that mirror our internal classification (slug, display name, company, category, Cloudflare verified-bot mapping, description). Requires the Scale plan; lower tiers receive ERR_PLAN_REQUIRED. The equivalent MCP tool list_agent_bots is available on the Scale plan or above.
+Static catalog of AI bots and search crawlers that Agent Analytics identifies. Useful for rendering filter UIs that mirror our internal classification (slug, display name, company, category, Cloudflare verified-bot mapping, description). Requires the Scale plan or above; lower tiers receive ERR_PLAN_REQUIRED. The equivalent MCP tool list_agent_bots is available on the Scale plan or above.
 
 ### Example
 
@@ -355,6 +633,289 @@ Name | Type | Description  | Notes
 |-------------|-------------|------------------|
 **200** | Bot catalog |  -  |
 **403** | Endpoint requires a higher plan tier |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_agent_traffic_urls**
+> AgentTrafficUrlsResponse list_agent_traffic_urls(project_id, range=range, var_from=var_from, to=to, view=view, bot=bot, company=company, host=host, path=path, path_match=path_match, status=status, dimension=dimension, segment=segment, verified_only=verified_only, active_pages_only=active_pages_only, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+
+Per-URL AI bot & crawler traffic (Scale plan or above)
+
+Paginated per-URL AI bot and search crawler traffic hitting the project's origin server. Returns requests, HTTP status breakdown (2xx/3xx/4xx/5xx and errors), bytes, average TTFB, verified request count, active-page flag, per-bot counts, and matched URL segment. Filter by bot, company, host, path, HTTP status class, URL segmentation dimension/segment, verified crawlers, or active pages; view aggregated (per host+path) or by_day (per day+host+path). Supports output=flat and output=csv. Requires the Scale plan or above (Self-Serve: Googlebot and OAI-SearchBot over the last 14 days; Enterprise: all 47 bots over up to 180 days). Projects with no connected or imported agent traffic source receive ERR_AGENT_TRAFFIC_NOT_CONNECTED (404).
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.agent_traffic_urls_response import AgentTrafficUrlsResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    project_id = 56 # int | Project ID
+    range = 56 # int | Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. (optional)
+    var_from = '2013-10-20T19:20:30+01:00' # datetime |  (optional)
+    to = '2013-10-20T19:20:30+01:00' # datetime | End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. (optional)
+    view = 'aggregated' # str | Grouping granularity for rows (aggregated per host+path, or by_day per day+host+path). (optional) (default to 'aggregated')
+    bot = 'bot_example' # str | Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot, claudebot, perplexitybot). (optional)
+    company = 'company_example' # str | Filter by bot company (e.g. openai, anthropic, google, perplexity). (optional)
+    host = 'host_example' # str | Filter by exact host (e.g. www.example.com). (optional)
+    path = 'path_example' # str | Filter by URL path (substring match by default; exact match when path_match=exact). (optional)
+    path_match = 'contains' # str | How to match the path filter. (optional) (default to 'contains')
+    status = 'status_example' # str | Filter to URLs with hits in a specific HTTP status class. (optional)
+    dimension = 'dimension_example' # str | Shared URL segmentation dimension slug (defaults to the project's primary shared dimension; pass none to disable). (optional)
+    segment = 'segment_example' # str | Filter to a single segment slug within the active dimension (including __other__). (optional)
+    verified_only = False # bool | Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). (optional) (default to False)
+    active_pages_only = False # bool | Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). (optional) (default to False)
+    sort = 'sort_example' # str | Sort field (default requests for aggregated, day for by_day; day is valid only when view=by_day). (optional)
+    sort_dir = 'desc' # str | Sort direction. (optional) (default to 'desc')
+    page = 1 # int |  (optional) (default to 1)
+    per_page = 20 # int |  (optional) (default to 20)
+    output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+
+    try:
+        # Per-URL AI bot & crawler traffic (Scale plan or above)
+        api_response = api_instance.list_agent_traffic_urls(project_id, range=range, var_from=var_from, to=to, view=view, bot=bot, company=company, host=host, path=path, path_match=path_match, status=status, dimension=dimension, segment=segment, verified_only=verified_only, active_pages_only=active_pages_only, sort=sort, sort_dir=sort_dir, page=page, per_page=per_page, output=output)
+        print("The response of AIAgentTrafficApi->list_agent_traffic_urls:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->list_agent_traffic_urls: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **int**| Project ID | 
+ **range** | **int**| Number of days to look back (alternative to from/to, which win when both are given). A value that is not a plain positive number returns 422 ERR_INVALID_PARAM, even beside from/to. | [optional] 
+ **var_from** | **datetime**|  | [optional] 
+ **to** | **datetime**| End of the window. A date-only value such as 2026-09-01 covers that whole day. Pass a full timestamp to end the window earlier. | [optional] 
+ **view** | **str**| Grouping granularity for rows (aggregated per host+path, or by_day per day+host+path). | [optional] [default to &#39;aggregated&#39;]
+ **bot** | **str**| Filter by bot slug (e.g. googlebot, oai_searchbot, gptbot, claudebot, perplexitybot). | [optional] 
+ **company** | **str**| Filter by bot company (e.g. openai, anthropic, google, perplexity). | [optional] 
+ **host** | **str**| Filter by exact host (e.g. www.example.com). | [optional] 
+ **path** | **str**| Filter by URL path (substring match by default; exact match when path_match&#x3D;exact). | [optional] 
+ **path_match** | **str**| How to match the path filter. | [optional] [default to &#39;contains&#39;]
+ **status** | **str**| Filter to URLs with hits in a specific HTTP status class. | [optional] 
+ **dimension** | **str**| Shared URL segmentation dimension slug (defaults to the project&#39;s primary shared dimension; pass none to disable). | [optional] 
+ **segment** | **str**| Filter to a single segment slug within the active dimension (including __other__). | [optional] 
+ **verified_only** | **bool**| Restrict to requests verified as authentic crawlers (served by the log analytics engine; returns empty in legacy PostgreSQL fallback). | [optional] [default to False]
+ **active_pages_only** | **bool**| Restrict to Active Pages (crawled URLs that also received search or AI referral traffic; served by the log analytics engine, returns empty in legacy PostgreSQL fallback). | [optional] [default to False]
+ **sort** | **str**| Sort field (default requests for aggregated, day for by_day; day is valid only when view&#x3D;by_day). | [optional] 
+ **sort_dir** | **str**| Sort direction. | [optional] [default to &#39;desc&#39;]
+ **page** | **int**|  | [optional] [default to 1]
+ **per_page** | **int**|  | [optional] [default to 20]
+ **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
+
+### Return type
+
+[**AgentTrafficUrlsResponse**](AgentTrafficUrlsResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Per-URL agent traffic rows and summary |  -  |
+**403** | Endpoint requires a higher plan tier |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_url_segmentations**
+> UrlSegmentationsListResponse list_url_segmentations(project_id, output=output)
+
+List Shared URL Segmentations (Scale plan or above)
+
+Lists the Shared URL Segmentation dimensions configured for a project, with their structured rules, Segment Language DSL source, version, rule counts, and account dimension/rule limits. Supports output=flat and output=csv. Requires the Scale plan or above; team members need Project Settings read permission.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.url_segmentations_list_response import UrlSegmentationsListResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    project_id = 56 # int | Project ID
+    output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+
+    try:
+        # List Shared URL Segmentations (Scale plan or above)
+        api_response = api_instance.list_url_segmentations(project_id, output=output)
+        print("The response of AIAgentTrafficApi->list_url_segmentations:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->list_url_segmentations: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **int**| Project ID | 
+ **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
+
+### Return type
+
+[**UrlSegmentationsListResponse**](UrlSegmentationsListResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Project URL segmentation dimensions and limits |  -  |
+**403** | Endpoint requires a higher plan tier |  -  |
+**404** | Resource not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **preview_url_segmentation**
+> UrlSegmentationPreviewResponse preview_url_segmentation(url_segmentation_preview_request)
+
+Preview Shared URL Segmentation rules (Scale plan or above)
+
+Evaluates candidate Shared URL Segmentation rules or Segment Language DSL (dsl_source) against real project URLs (up to 50,000 log URLs or owned cited URLs) without saving. Returns per-segment URL and request coverage, sample matched URLs, and top unmatched URLs so rules can be refined before saving. Read-only POST: works with read-only API keys. Requires the Scale plan or above and Project Settings read permission for team members.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.url_segmentation_preview_request import UrlSegmentationPreviewRequest
+from llmpulse.models.url_segmentation_preview_response import UrlSegmentationPreviewResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    url_segmentation_preview_request = llmpulse.UrlSegmentationPreviewRequest() # UrlSegmentationPreviewRequest | 
+
+    try:
+        # Preview Shared URL Segmentation rules (Scale plan or above)
+        api_response = api_instance.preview_url_segmentation(url_segmentation_preview_request)
+        print("The response of AIAgentTrafficApi->preview_url_segmentation:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->preview_url_segmentation: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **url_segmentation_preview_request** | [**UrlSegmentationPreviewRequest**](UrlSegmentationPreviewRequest.md)|  | 
+
+### Return type
+
+[**UrlSegmentationPreviewResponse**](UrlSegmentationPreviewResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Live segmentation preview results |  -  |
+**403** | Endpoint requires a higher plan tier |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -438,6 +999,90 @@ Name | Type | Description  | Notes
 **404** | Resource not found |  -  |
 **422** | Invalid parameters |  -  |
 **503** | Upstream provider unavailable, retry after the number of seconds in the Retry-After header: Google&#39;s own value when it sent one, otherwise 900 after a quota error and 60 after an outage |  * Retry-After - Seconds to wait before retrying <br>  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **update_url_segmentation**
+> UrlSegmentationMutationResponse update_url_segmentation(id, url_segmentation_update_request)
+
+Update a Shared URL Segmentation (Scale plan or above)
+
+Updates a Shared URL Segmentation dimension's name, strip_www, other_label, and/or rules (or dsl_source). Changing the rules automatically increments the dimension version. Requires a read_write API key, the Scale plan or above, and Project Settings update permission for team members.
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.url_segmentation_mutation_response import UrlSegmentationMutationResponse
+from llmpulse.models.url_segmentation_update_request import UrlSegmentationUpdateRequest
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.AIAgentTrafficApi(api_client)
+    id = 56 # int | Dimension ID
+    url_segmentation_update_request = llmpulse.UrlSegmentationUpdateRequest() # UrlSegmentationUpdateRequest | 
+
+    try:
+        # Update a Shared URL Segmentation (Scale plan or above)
+        api_response = api_instance.update_url_segmentation(id, url_segmentation_update_request)
+        print("The response of AIAgentTrafficApi->update_url_segmentation:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling AIAgentTrafficApi->update_url_segmentation: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **int**| Dimension ID | 
+ **url_segmentation_update_request** | [**UrlSegmentationUpdateRequest**](UrlSegmentationUpdateRequest.md)|  | 
+
+### Return type
+
+[**UrlSegmentationMutationResponse**](UrlSegmentationMutationResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Updated URL segmentation dimension |  -  |
+**403** | API key lacks write permission |  -  |
+**404** | Resource not found |  -  |
+**422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
