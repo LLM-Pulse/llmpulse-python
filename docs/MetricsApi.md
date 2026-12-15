@@ -567,11 +567,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_top_sources**
-> TopSourcesResponse get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
+> TopSourcesResponse get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, source_type=source_type, inline_only=inline_only, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
 
 Top cited sources
 
-Registrable domains most frequently cited in AI responses for the project, including visible citations and background source references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
+Registrable domains most frequently cited in AI responses for the project, including visible inline citations (position >= 1) and background source references (position 0, consulted without a visible inline link) unless inline_only=true. Filter by source_type (owned, competitor, third_party, social_media, own_domain, ugc, background) and combine with inline_only=true to exclude background references. This endpoint remains a domain rollup when exact-subdomain matching is enabled. Results can be sorted by total responses, average mention rate, or average visibility.
 
 ### Example
 
@@ -617,6 +617,8 @@ with llmpulse.ApiClient(configuration) as api_client:
     brand_kind = 'brand_kind_example' # str | Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. (optional)
     sort = 'total_responses' # str |  (optional) (default to 'total_responses')
     query = 'query_example' # str | Filter domains by case-insensitive partial match (optional)
+    source_type = 'source_type_example' # str | Filter by source ownership or classification list (background keeps position-0 unlinked sources only). (optional)
+    inline_only = False # bool | When true, exclude background source references (position 0) and count visible inline citations (position >= 1) only. (optional) (default to False)
     page = 1 # int |  (optional) (default to 1)
     per_page = 20 # int |  (optional) (default to 20)
     output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
@@ -625,7 +627,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Top cited sources
-        api_response = api_instance.get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
+        api_response = api_instance.get_top_sources(project_id, range=range, var_from=var_from, to=to, model=model, collection_id=collection_id, country_code=country_code, location_id=location_id, language_code=language_code, prompt=prompt, prompt_type=prompt_type, brand_kind=brand_kind, sort=sort, query=query, source_type=source_type, inline_only=inline_only, page=page, per_page=per_page, output=output, collection_ids=collection_ids, domains=domains)
         print("The response of MetricsApi->get_top_sources:\n")
         pprint(api_response)
     except Exception as e:
@@ -653,6 +655,8 @@ Name | Type | Description  | Notes
  **brand_kind** | **str**| Filter by brand kind: brand (own brand/products), brand_other (competitors/other brands), non_brand (generic, no brand named). For fair 1:1 brand-vs-competitor comparisons (visibility, share of voice), use non_brand: brand-focused prompts skew results toward the brand they name. The in-app Overview page applies non_brand by default. | [optional] 
  **sort** | **str**|  | [optional] [default to &#39;total_responses&#39;]
  **query** | **str**| Filter domains by case-insensitive partial match | [optional] 
+ **source_type** | **str**| Filter by source ownership or classification list (background keeps position-0 unlinked sources only). | [optional] 
+ **inline_only** | **bool**| When true, exclude background source references (position 0) and count visible inline citations (position &gt;&#x3D; 1) only. | [optional] [default to False]
  **page** | **int**|  | [optional] [default to 1]
  **per_page** | **int**|  | [optional] [default to 20]
  **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 

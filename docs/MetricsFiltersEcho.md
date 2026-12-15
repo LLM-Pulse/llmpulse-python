@@ -21,6 +21,8 @@ Name | Type | Description | Notes
 **competitors** | **List[int]** | Competitor ids from the competitors parameter; empty when it was not given | [optional] 
 **include_project** | **bool** |  | [optional] 
 **query** | **str** | Only present when a query filter was given | [optional] 
+**source_type** | **str** | Only present when a source_type filter was given | [optional] 
+**inline_only** | **bool** | Only present when inline_only&#x3D;true was given | [optional] 
 
 ## Example
 

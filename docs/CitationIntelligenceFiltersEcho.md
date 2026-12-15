@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **key** | **str** | The group key, as matched | [optional] 
 **query** | **str** |  | [optional] 
 **source_type** | **str** |  | [optional] 
+**inline_only** | **bool** |  | [optional] 
 **sentiment** | **str** |  | [optional] 
 **content_gap** | **str** |  | [optional] 
 
