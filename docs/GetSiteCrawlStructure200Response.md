@@ -10,6 +10,9 @@ Name | Type | Description | Notes
 **section** | **str** |  | 
 **summary** | **object** |  | [optional] 
 **robots_diff** | **object** |  | [optional] 
+**languages** | **List[object]** |  | [optional] 
+**near_clusters** | **List[object]** |  | [optional] 
+**sampled_items** | **List[object]** |  | [optional] 
 **total** | **int** |  | 
 **data** | **List[object]** |  | 
 **request_id** | **str** |  | 

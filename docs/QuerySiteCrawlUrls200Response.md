@@ -10,8 +10,8 @@ Name | Type | Description | Notes
 **total** | **int** |  | 
 **limit** | **int** |  | [optional] 
 **offset** | **int** |  | [optional] 
-**query_ms** | **int** |  | [optional] 
-**compiled_filters** | **List[object]** |  | [optional] 
+**query_ms** | **float** |  | [optional] 
+**compiled_filters** | **List[str]** |  | [optional] 
 **data** | **List[object]** |  | 
 **request_id** | **str** |  | 
 

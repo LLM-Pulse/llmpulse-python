@@ -1122,7 +1122,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_site_crawl_structure**
-> GetSiteCrawlStructure200Response get_site_crawl_structure(id, project_id, section=section, logs_days=logs_days, limit=limit, offset=offset, output=output)
+> GetSiteCrawlStructure200Response get_site_crawl_structure(id, project_id, section=section, compare_run_id=compare_run_id, logs_days=logs_days, limit=limit, offset=offset, output=output)
 
 Get Site Crawler structure report
 
@@ -1161,6 +1161,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     id = 'id_example' # str | 
     project_id = 56 # int | Project ID
     section = 'robots' # str |  (optional) (default to 'robots')
+    compare_run_id = 'compare_run_id_example' # str |  (optional)
     logs_days = 30 # int |  (optional) (default to 30)
     limit = 50 # int |  (optional) (default to 50)
     offset = 0 # int |  (optional) (default to 0)
@@ -1168,7 +1169,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Get Site Crawler structure report
-        api_response = api_instance.get_site_crawl_structure(id, project_id, section=section, logs_days=logs_days, limit=limit, offset=offset, output=output)
+        api_response = api_instance.get_site_crawl_structure(id, project_id, section=section, compare_run_id=compare_run_id, logs_days=logs_days, limit=limit, offset=offset, output=output)
         print("The response of SiteCrawlerApi->get_site_crawl_structure:\n")
         pprint(api_response)
     except Exception as e:
@@ -1185,6 +1186,7 @@ Name | Type | Description  | Notes
  **id** | **str**|  | 
  **project_id** | **int**| Project ID | 
  **section** | **str**|  | [optional] [default to &#39;robots&#39;]
+ **compare_run_id** | **str**|  | [optional] 
  **logs_days** | **int**|  | [optional] [default to 30]
  **limit** | **int**|  | [optional] [default to 50]
  **offset** | **int**|  | [optional] [default to 0]

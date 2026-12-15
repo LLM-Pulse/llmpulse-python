@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **ok** | **bool** |  | [optional] 
 **pages_scanned** | **int** |  | [optional] 
 **matches_extracted** | **int** |  | [optional] 
+**matches_by_slug** | **object** |  | [optional] 
 **rows_written** | **int** |  | [optional] 
 **artifact_key** | **str** |  | [optional] 
 **samples** | **List[object]** |  | [optional] 

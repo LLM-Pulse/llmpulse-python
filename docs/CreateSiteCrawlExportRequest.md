@@ -10,8 +10,12 @@ Name | Type | Description | Notes
 **file_format** | **str** |  | [optional] [default to 'csv.gz']
 **filter_groups** | **List[List[object]]** |  | [optional] 
 **preset** | **str** |  | [optional] 
+**issue_code** | **str** |  | [optional] 
 **search** | **str** |  | [optional] 
+**dimension_id** | **int** |  | [optional] 
+**segment** | **str** |  | [optional] 
 **select** | **List[str]** |  | [optional] 
+**include_extractions** | **bool** |  | [optional] [default to False]
 **inline** | **bool** |  | [optional] [default to False]
 
 ## Example

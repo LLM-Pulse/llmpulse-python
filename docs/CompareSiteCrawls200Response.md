@@ -10,11 +10,12 @@ Name | Type | Description | Notes
 **base_run_id** | **int** |  | 
 **summary** | **object** |  | [optional] 
 **deltas** | **object** |  | [optional] 
+**transitions** | **List[object]** |  | [optional] 
 **status_transitions** | **List[object]** |  | [optional] 
 **new_urls** | **List[object]** |  | [optional] 
 **removed_urls** | **List[object]** |  | [optional] 
 **robots_diff** | **object** |  | [optional] 
-**query_ms** | **int** |  | [optional] 
+**query_ms** | **float** |  | [optional] 
 **request_id** | **str** |  | 
 
 ## Example

@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **project_id** | **int** |  | 
 **filter_groups** | **List[List[object]]** |  | [optional] 
 **preset** | **str** |  | [optional] 
+**issue_code** | **str** |  | [optional] 
 **nl_query** | **str** |  | [optional] 
 **search** | **str** |  | [optional] 
 **dimension_id** | **int** |  | [optional] 
