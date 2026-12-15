@@ -6,15 +6,16 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | 
-**title** | **str** | What the AI answers say | 
-**truth** | **str** | What is true, from the brand&#39;s facts | [optional] 
+**title** | **str** |  | 
+**truth** | **str** |  | [optional] 
 **topic** | **str** |  | 
 **severity** | **str** |  | 
 **status** | **str** |  | 
-**fixed_at** | **datetime** | When someone marked the source of the error fixed | [optional] 
-**answers** | **int** | Answers in the window that repeat it | 
-**share** | **float** | Percentage of the answers checked in the window that repeat it, 0 to 100 | 
-**last_seen_at** | **datetime** | The latest answer in the window that repeats it | [optional] 
+**run_id** | **int** |  | [optional] 
+**diff_status** | **str** | Change vs the previous completed run of the same mode and fact sheet; null for the first run or non-confirmed findings | [optional] 
+**answers** | **int** | Answers in the run that repeat it | 
+**share** | **float** | Percentage of the answers checked in the run that repeat it, 0 to 100 | 
+**last_seen_at** | **datetime** | The latest answer in the run that repeats it | [optional] 
 **own_site** | **bool** | A page of the brand&#39;s own site states it, so the fix is on that site | [optional] 
 **fact_id** | **int** | The fact it contradicts (GET /fact_check/facts) | [optional] 
 **app_url** | **str** | The finding&#39;s page in the app | [optional] 

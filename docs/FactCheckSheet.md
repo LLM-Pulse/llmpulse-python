@@ -5,18 +5,19 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **int** | Pass it as fact_sheet_id to the other Fact Check endpoints | 
+**id** | **int** |  | 
 **name** | **str** |  | 
-**period** | **str** | The period its facts cover, such as 9M 2026; null when its facts are simply true now | [optional] 
-**status** | **str** | draft: checks nothing yet; active: checks answers; archived: replaced, ended or stopped, keeps its results | 
-**checks_from** | **date** | It checks answers from this day | 
-**checks_until** | **date** | The last day it checks answers, or null to check until another fact sheet replaces it | [optional] 
+**period** | **str** |  | [optional] 
+**status** | **str** |  | 
+**checks_from** | **date** |  | 
+**checks_until** | **date** |  | [optional] 
 **collection** | [**FactCheckSheetCollection**](FactCheckSheetCollection.md) |  | [optional] 
-**facts** | **int** | Accepted facts it checks answers against | 
-**answers_checked** | **int** | Answers it checked to date | 
-**errors** | **int** | Its confirmed errors | 
+**facts** | **int** |  | 
+**runs** | **int** | Completed Fact Check runs using this sheet | 
+**answers_checked** | **int** | Answers checked in its latest completed run | 
+**errors** | **int** | Confirmed errors in its latest completed run | 
 **created_at** | **datetime** |  | [optional] 
-**app_url** | **str** | The fact sheet&#39;s results in the app | [optional] 
+**app_url** | **str** | The fact sheet&#39;s page in the app | [optional] 
 
 ## Example
 

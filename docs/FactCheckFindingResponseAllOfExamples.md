@@ -11,8 +11,8 @@ Name | Type | Description | Notes
 **model** | **str** |  | [optional] 
 **executed_at** | **datetime** |  | [optional] 
 **claim** | **str** |  | [optional] 
-**quote** | **str** | The words of the answer | [optional] 
-**app_url** | **str** | The answer in the app | [optional] 
+**quote** | **str** |  | [optional] 
+**app_url** | **str** |  | [optional] 
 
 ## Example
 

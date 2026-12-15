@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **domain** | **str** |  | [optional] 
 **title** | **str** |  | [optional] 
 **ownership** | **str** |  | [optional] 
-**verdict** | **str** | states_wrong: the page states the error; both: it states the error and the truth | [optional] 
-**cited_in** | **int** | Answers that cite the page next to the error | [optional] 
+**verdict** | **str** |  | [optional] 
+**cited_in** | **int** |  | [optional] 
 **quote** | **str** |  | [optional] 
 **action** | **str** |  | [optional] 
 

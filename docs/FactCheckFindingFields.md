@@ -6,12 +6,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | 
-**title** | **str** | What the AI answers say | 
-**truth** | **str** | What is true, from the brand&#39;s facts | [optional] 
+**title** | **str** |  | 
+**truth** | **str** |  | [optional] 
 **topic** | **str** |  | 
 **severity** | **str** |  | 
 **status** | **str** |  | 
-**fixed_at** | **datetime** | When someone marked the source of the error fixed | [optional] 
 
 ## Example
 

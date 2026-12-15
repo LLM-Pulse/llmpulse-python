@@ -1,6 +1,5 @@
 # FactCheckSheetCollection
 
-The collection whose prompts it checks; null once that collection was deleted
 
 ## Properties
 

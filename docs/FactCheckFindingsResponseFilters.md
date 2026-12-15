@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**run_id** | **int** |  | [optional] 
 **fact_sheet_id** | **int** |  | [optional] 
 **status** | **str** |  | [optional] 
 **model** | **str** |  | [optional] 
-**fixed** | **bool** |  | [optional] 
 
 ## Example
 

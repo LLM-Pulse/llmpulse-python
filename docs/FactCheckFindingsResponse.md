@@ -6,9 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **project_id** | **int** |  | 
-**enabled** | **bool** | Fact Check is on for the project. When false data is empty. | 
-**var_from** | **date** |  | [optional] 
-**to** | **date** |  | [optional] 
+**enabled** | **bool** |  | 
+**run_id** | **int** |  | [optional] 
 **filters** | [**FactCheckFindingsResponseFilters**](FactCheckFindingsResponseFilters.md) |  | [optional] 
 **page** | **int** |  | [optional] 
 **per_page** | **int** |  | [optional] 

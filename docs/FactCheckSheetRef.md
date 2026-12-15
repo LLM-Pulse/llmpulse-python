@@ -1,6 +1,5 @@
 # FactCheckSheetRef
 
-The fact sheet the response reads, or null for the checks against the brand's website
 
 ## Properties
 
@@ -8,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **int** |  | 
 **name** | **str** |  | 
-**period** | **str** | The period its facts cover, such as 9M 2026; null when its facts are simply true now | [optional] 
+**period** | **str** |  | [optional] 
 **status** | **str** |  | 
 
 ## Example
