@@ -1,6 +1,6 @@
 [project]
 name = "llmpulse"
-version = "1.124.0"
+version = "1.125.0"
 description = "LLM Pulse API"
 authors = [
   {name = "LLM Pulse Support",email = "info@llmpulse.ai"},

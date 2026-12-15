@@ -157,6 +157,10 @@ docs/CompareSiteCrawls200Response.md
 docs/Competitor.md
 docs/CompetitorCitationRecord.md
 docs/CompetitorCitationsResponse.md
+docs/CompetitorContentKpis.md
+docs/CompetitorContentPage.md
+docs/CompetitorContentResponse.md
+docs/CompetitorContentSiteStatus.md
 docs/CompetitorCreateResponse.md
 docs/CompetitorCreateResponseCompetitor.md
 docs/CompetitorDeleteResponse.md
@@ -789,6 +793,10 @@ llmpulse/models/compare_site_crawls200_response.py
 llmpulse/models/competitor.py
 llmpulse/models/competitor_citation_record.py
 llmpulse/models/competitor_citations_response.py
+llmpulse/models/competitor_content_kpis.py
+llmpulse/models/competitor_content_page.py
+llmpulse/models/competitor_content_response.py
+llmpulse/models/competitor_content_site_status.py
 llmpulse/models/competitor_create_response.py
 llmpulse/models/competitor_create_response_competitor.py
 llmpulse/models/competitor_delete_response.py

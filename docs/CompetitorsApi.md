@@ -7,6 +7,7 @@ Method | HTTP request | Description
 [**create_competitor**](CompetitorsApi.md#create_competitor) | **POST** /competitors | Add a competitor
 [**delete_competitor**](CompetitorsApi.md#delete_competitor) | **DELETE** /competitors/{id} | Delete a competitor
 [**get_competitor_details**](CompetitorsApi.md#get_competitor_details) | **GET** /dimensions/competitors/{id} | Competitor details
+[**list_competitor_content**](CompetitorsApi.md#list_competitor_content) | **GET** /competitors/content | List newly published competitor pages
 [**list_competitor_suggestions**](CompetitorsApi.md#list_competitor_suggestions) | **GET** /competitors/suggestions | List competitor suggestions
 [**list_competitors**](CompetitorsApi.md#list_competitors) | **GET** /dimensions/competitors | List competitors
 [**update_competitor**](CompetitorsApi.md#update_competitor) | **PATCH** /competitors/{id} | Update a competitor
@@ -250,6 +251,102 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** | Competitor details |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **list_competitor_content**
+> CompetitorContentResponse list_competitor_content(project_id, range=range, var_from=var_from, to=to, competitor_id=competitor_id, cited=cited, page=page, per_page=per_page, output=output)
+
+List newly published competitor pages
+
+Lists newly published pages detected on tracked competitor domains, newest first, along with whether this project's AI answers already cite each page (`cited`, `citations_count`), summary KPIs, and monitoring status per competitor. History is retained for 90 days. Available on all plans (MCP via OAuth works on every plan; REST API keys require Scale or above, or a grant), on white-label portals, and requires GEO Audits read permission for team members. When two tracked competitors share the same canonical site, unfiltered pages attribute to the first competitor alphabetically (pass `competitor_id` to filter to a specific competitor).
+
+### Example
+
+* Bearer Authentication (BearerAuth):
+
+```python
+import llmpulse
+from llmpulse.models.competitor_content_response import CompetitorContentResponse
+from llmpulse.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.llmpulse.ai/api/v1
+# See configuration.py for a list of all supported configuration parameters.
+configuration = llmpulse.Configuration(
+    host = "https://api.llmpulse.ai/api/v1"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure Bearer authorization: BearerAuth
+configuration = llmpulse.Configuration(
+    access_token = os.environ["BEARER_TOKEN"]
+)
+
+# Enter a context with an instance of the API client
+with llmpulse.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = llmpulse.CompetitorsApi(api_client)
+    project_id = 56 # int | Project ID
+    range = 56 # int | Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. (optional)
+    var_from = '2013-10-20' # date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
+    to = '2013-10-20' # date | End date (YYYY-MM-DD), inclusive. Defaults to today. (optional)
+    competitor_id = 56 # int | Filter newly published pages to one tracked competitor id in the project. (optional)
+    cited = True # bool | When true, returns only newly published competitor pages already cited in this project's AI answers; when false, returns only uncited pages. (optional)
+    page = 1 # int |  (optional) (default to 1)
+    per_page = 20 # int |  (optional) (default to 20)
+    output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
+
+    try:
+        # List newly published competitor pages
+        api_response = api_instance.list_competitor_content(project_id, range=range, var_from=var_from, to=to, competitor_id=competitor_id, cited=cited, page=page, per_page=per_page, output=output)
+        print("The response of CompetitorsApi->list_competitor_content:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling CompetitorsApi->list_competitor_content: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **project_id** | **int**| Project ID | 
+ **range** | **int**| Number of days to look back, today included (alternative to from/to, which win when both are given). At most 90. Default 30. | [optional] 
+ **var_from** | **date**| Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] 
+ **to** | **date**| End date (YYYY-MM-DD), inclusive. Defaults to today. | [optional] 
+ **competitor_id** | **int**| Filter newly published pages to one tracked competitor id in the project. | [optional] 
+ **cited** | **bool**| When true, returns only newly published competitor pages already cited in this project&#39;s AI answers; when false, returns only uncited pages. | [optional] 
+ **page** | **int**|  | [optional] [default to 1]
+ **per_page** | **int**|  | [optional] [default to 20]
+ **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
+
+### Return type
+
+[**CompetitorContentResponse**](CompetitorContentResponse.md)
+
+### Authorization
+
+[BearerAuth](../README.md#BearerAuth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Paginated newly published competitor pages with KPIs and monitoring status |  -  |
+**403** | Access forbidden |  -  |
+**422** | Invalid parameters |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
