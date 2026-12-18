@@ -8,7 +8,13 @@ Name | Type | Description | Notes
 **project_id** | **int** |  | 
 **run_id** | **int** |  | 
 **found** | **bool** |  | [optional] 
+**path** | **str** |  | [optional] 
+**url_hash** | **str** |  | [optional] 
 **format** | **str** |  | [optional] 
+**source** | **str** |  | [optional] 
+**has_rendered_html** | **bool** |  | [optional] 
+**raw_html_bytes** | **int** |  | [optional] 
+**rendered_html_bytes** | **int** |  | [optional] 
 **compare_run_id** | **int** |  | [optional] 
 **content** | **str** |  | [optional] 
 **diff** | **object** |  | [optional] 

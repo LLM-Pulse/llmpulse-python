@@ -8,6 +8,8 @@ Name | Type | Description | Notes
 **project_id** | **int** |  | 
 **dry_run** | **bool** |  | 
 **mode** | **str** |  | [optional] 
+**render_mode** | **str** |  | [optional] 
+**max_rendered_urls** | **int** |  | [optional] 
 **start_url** | **str** |  | [optional] 
 **max_urls** | **int** |  | [optional] 
 **max_depth** | **int** |  | [optional] 

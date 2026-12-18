@@ -21,7 +21,7 @@ Method | HTTP request | Description
 [**inspect_site_crawl_url**](SiteCrawlerApi.md#inspect_site_crawl_url) | **GET** /site_crawls/{id}/url | Inspect a single crawled URL (360-degree dossier)
 [**list_site_crawl_extractions**](SiteCrawlerApi.md#list_site_crawl_extractions) | **GET** /site_crawl_extractions | List custom Site Crawler extractions
 [**list_site_crawls**](SiteCrawlerApi.md#list_site_crawls) | **GET** /site_crawls | List Site Crawler runs
-[**query_site_crawl_urls**](SiteCrawlerApi.md#query_site_crawl_urls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs in DuckDB
+[**query_site_crawl_urls**](SiteCrawlerApi.md#query_site_crawl_urls) | **POST** /site_crawls/{id}/urls/query | Query crawled URLs
 [**run_site_crawl_extractions**](SiteCrawlerApi.md#run_site_crawl_extractions) | **POST** /site_crawls/{id}/extractions/run | Re-run custom extractions on 30-day HTML archive
 [**start_site_crawl**](SiteCrawlerApi.md#start_site_crawl) | **POST** /site_crawls | Start a Site Crawler run
 
@@ -196,7 +196,7 @@ Name | Type | Description  | Notes
 
 Create a Site Crawler bulk export
 
-Creates an async (or inline for small files) DuckDB export uploaded to EU R2.
+Creates an async (or inline for small files) bulk export in Parquet or gzipped CSV format.
 
 ### Example
 
@@ -436,7 +436,7 @@ Name | Type | Description  | Notes
 
 Get a Site Crawler run summary
 
-Returns the complete summary for one crawl run (or `latest`), including category Health Scores, robots.txt diff and optional DuckDB overview distributions.
+Returns the complete summary for one crawl run (or `latest`), including category Health Scores, robots.txt diff and optional overview distributions.
 
 ### Example
 
@@ -520,7 +520,7 @@ Name | Type | Description  | Notes
 
 Get Site Crawler export status & download URL
 
-Returns the current status, row count, file size and a fresh presigned EU R2 download URL for an export.
+Returns the current status, row count, file size and a fresh download URL for an export.
 
 ### Example
 
@@ -602,7 +602,7 @@ Name | Type | Description  | Notes
 
 List internal body inlinks for a URL
 
-Lists internal body inlinks to a target URL from `inlinks.parquet`. Supports `output=flat` and `output=csv`.
+Lists internal body inlinks pointing to a target URL. Supports `output=flat` and `output=csv`.
 
 ### Example
 
@@ -786,7 +786,7 @@ Name | Type | Description  | Notes
 
 Get live Site Crawler telemetry
 
-Returns a real-time telemetry snapshot from the Rust crawler / Redis with zero Postgres write overhead.
+Returns a real-time telemetry snapshot for an active or recently finished crawl run.
 
 ### Example
 
@@ -866,7 +866,7 @@ Name | Type | Description  | Notes
 
 Get Crawl x Logs cross-join report
 
-Cross-joins the crawl's `pages.parquet` with Agent Analytics server logs on `url_hash` inside DuckDB.
+Cross-joins crawled pages with Agent Analytics server logs to measure bot coverage, crawl waste and orphan URLs.
 
 ### Example
 
@@ -946,11 +946,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_site_crawl_page_content**
-> GetSiteCrawlPageContent200Response get_site_crawl_page_content(id, project_id, url_id=url_id, path=path, content_format=content_format, max_chars=max_chars, compare_run_id=compare_run_id)
+> GetSiteCrawlPageContent200Response get_site_crawl_page_content(id, project_id, url_id=url_id, path=path, content_format=content_format, source=source, diff_mode=diff_mode, max_chars=max_chars, compare_run_id=compare_run_id)
 
 Fetch archived page Markdown or HTML (+ optional diff)
 
-Reads a single crawled page from the 30-day zstd-compressed EU R2 HTML archive via HTTP Range request, returning clean Markdown (`content_format=markdown`) or HTML, plus an optional unified diff against `compare_run_id`.
+Reads a single crawled page from the 30-day HTML archive (`source=raw` or `source=rendered`), returning clean Markdown (`content_format=markdown`) or HTML, plus an optional unified diff against `compare_run_id` (`diff_mode=previous_run`) or between raw HTTP and JavaScript-rendered HTML (`diff_mode=raw_vs_rendered`).
 
 ### Example
 
@@ -987,12 +987,14 @@ with llmpulse.ApiClient(configuration) as api_client:
     url_id = 'url_id_example' # str |  (optional)
     path = 'path_example' # str |  (optional)
     content_format = 'markdown' # str |  (optional) (default to 'markdown')
+    source = 'raw' # str |  (optional) (default to 'raw')
+    diff_mode = 'diff_mode_example' # str |  (optional)
     max_chars = 12000 # int |  (optional) (default to 12000)
     compare_run_id = 'compare_run_id_example' # str |  (optional)
 
     try:
         # Fetch archived page Markdown or HTML (+ optional diff)
-        api_response = api_instance.get_site_crawl_page_content(id, project_id, url_id=url_id, path=path, content_format=content_format, max_chars=max_chars, compare_run_id=compare_run_id)
+        api_response = api_instance.get_site_crawl_page_content(id, project_id, url_id=url_id, path=path, content_format=content_format, source=source, diff_mode=diff_mode, max_chars=max_chars, compare_run_id=compare_run_id)
         print("The response of SiteCrawlerApi->get_site_crawl_page_content:\n")
         pprint(api_response)
     except Exception as e:
@@ -1011,6 +1013,8 @@ Name | Type | Description  | Notes
  **url_id** | **str**|  | [optional] 
  **path** | **str**|  | [optional] 
  **content_format** | **str**|  | [optional] [default to &#39;markdown&#39;]
+ **source** | **str**|  | [optional] [default to &#39;raw&#39;]
+ **diff_mode** | **str**|  | [optional] 
  **max_chars** | **int**|  | [optional] [default to 12000]
  **compare_run_id** | **str**|  | [optional] 
 
@@ -1040,7 +1044,7 @@ Name | Type | Description  | Notes
 
 Get Site Crawler metrics by URL Segment
 
-Evaluates a project's Shared URL Segmentation dimension against the crawl run in DuckDB. Supports `output=flat` and `output=csv`.
+Evaluates a project's Shared URL Segmentation dimension against the crawl run. Supports `output=flat` and `output=csv`.
 
 ### Example
 
@@ -1466,9 +1470,9 @@ Name | Type | Description  | Notes
 # **query_site_crawl_urls**
 > QuerySiteCrawlUrls200Response query_site_crawl_urls(id, query_site_crawl_urls_request, output=output)
 
-Query crawled URLs in DuckDB
+Query crawled URLs
 
-Read-only POST endpoint that queries crawled URLs in DuckDB using structured AND/OR filters, presets, or natural-language queries. Supports `output=flat` and `output=csv`.
+Read-only POST endpoint that queries crawled URLs using structured AND/OR filters, presets, or natural-language queries. Supports `output=flat` and `output=csv`.
 
 ### Example
 
@@ -1506,7 +1510,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 
     try:
-        # Query crawled URLs in DuckDB
+        # Query crawled URLs
         api_response = api_instance.query_site_crawl_urls(id, query_site_crawl_urls_request, output=output)
         print("The response of SiteCrawlerApi->query_site_crawl_urls:\n")
         pprint(api_response)
@@ -1547,11 +1551,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **run_site_crawl_extractions**
-> RunSiteCrawlExtractions200Response run_site_crawl_extractions(id, send_custom_report_request)
+> RunSiteCrawlExtractions200Response run_site_crawl_extractions(id, run_site_crawl_extractions_request)
 
 Re-run custom extractions on 30-day HTML archive
 
-Scans archived HTML bundles in EU R2 for the crawl run and regenerates `custom_extracts.parquet`.
+Scans archived raw or JavaScript-rendered HTML snapshots (`source=raw|rendered`) for the crawl run and regenerates custom extraction results.
 
 ### Example
 
@@ -1560,7 +1564,7 @@ Scans archived HTML bundles in EU R2 for the crawl run and regenerates `custom_e
 ```python
 import llmpulse
 from llmpulse.models.run_site_crawl_extractions200_response import RunSiteCrawlExtractions200Response
-from llmpulse.models.send_custom_report_request import SendCustomReportRequest
+from llmpulse.models.run_site_crawl_extractions_request import RunSiteCrawlExtractionsRequest
 from llmpulse.rest import ApiException
 from pprint import pprint
 
@@ -1585,11 +1589,11 @@ with llmpulse.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = llmpulse.SiteCrawlerApi(api_client)
     id = 'id_example' # str | 
-    send_custom_report_request = llmpulse.SendCustomReportRequest() # SendCustomReportRequest | 
+    run_site_crawl_extractions_request = llmpulse.RunSiteCrawlExtractionsRequest() # RunSiteCrawlExtractionsRequest | 
 
     try:
         # Re-run custom extractions on 30-day HTML archive
-        api_response = api_instance.run_site_crawl_extractions(id, send_custom_report_request)
+        api_response = api_instance.run_site_crawl_extractions(id, run_site_crawl_extractions_request)
         print("The response of SiteCrawlerApi->run_site_crawl_extractions:\n")
         pprint(api_response)
     except Exception as e:
@@ -1604,7 +1608,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **id** | **str**|  | 
- **send_custom_report_request** | [**SendCustomReportRequest**](SendCustomReportRequest.md)|  | 
+ **run_site_crawl_extractions_request** | [**RunSiteCrawlExtractionsRequest**](RunSiteCrawlExtractionsRequest.md)|  | 
 
 ### Return type
 
@@ -1632,7 +1636,7 @@ Name | Type | Description  | Notes
 
 Start a Site Crawler run
 
-Starts a new Site Crawler run for the project in `standard`, `list`, or `sitemap_only` mode. Pass `dry_run: true` to validate monthly crawl envelope usage and RPS caps without starting a crawl.
+Starts a new Site Crawler run for the project in `standard`, `list`, or `sitemap_only` mode with optional JavaScript rendering (`render_mode`: `off`, `smart`, or `full`). Pass `dry_run: true` to validate monthly crawl envelope usage and RPS caps without starting a crawl.
 
 ### Example
 
