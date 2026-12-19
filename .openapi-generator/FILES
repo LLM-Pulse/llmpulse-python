@@ -386,6 +386,7 @@ docs/ProjectDetails.md
 docs/ProjectDetailsAllOfAgentTraffic.md
 docs/ProjectDetailsAllOfAiTraffic.md
 docs/ProjectDetailsAllOfBingWebmaster.md
+docs/ProjectDetailsAllOfBingWebmasterSites.md
 docs/ProjectDetailsAllOfDataCoverage.md
 docs/ProjectDetailsAllOfPitchRun.md
 docs/ProjectDetailsAllOfSearchConsole.md
@@ -473,6 +474,10 @@ docs/SearchConsoleAiShare.md
 docs/SearchConsoleAiVisibilityGapsResponse.md
 docs/SearchConsoleAiVisibilityGapsResponseDataInner.md
 docs/SearchConsoleApi.md
+docs/SearchConsoleBingComparisonResponse.md
+docs/SearchConsoleBingComparisonResponseCounts.md
+docs/SearchConsoleBingComparisonResponseDataInner.md
+docs/SearchConsoleBingComparisonResponseLeads.md
 docs/SearchConsoleBrandSplitResponse.md
 docs/SearchConsoleBrandSplitResponseUnclassified.md
 docs/SearchConsoleCannibalizationResponse.md
@@ -1029,6 +1034,7 @@ llmpulse/models/project_details.py
 llmpulse/models/project_details_all_of_agent_traffic.py
 llmpulse/models/project_details_all_of_ai_traffic.py
 llmpulse/models/project_details_all_of_bing_webmaster.py
+llmpulse/models/project_details_all_of_bing_webmaster_sites.py
 llmpulse/models/project_details_all_of_data_coverage.py
 llmpulse/models/project_details_all_of_pitch_run.py
 llmpulse/models/project_details_all_of_search_console.py
@@ -1111,6 +1117,10 @@ llmpulse/models/search_console_ai_metrics.py
 llmpulse/models/search_console_ai_share.py
 llmpulse/models/search_console_ai_visibility_gaps_response.py
 llmpulse/models/search_console_ai_visibility_gaps_response_data_inner.py
+llmpulse/models/search_console_bing_comparison_response.py
+llmpulse/models/search_console_bing_comparison_response_counts.py
+llmpulse/models/search_console_bing_comparison_response_data_inner.py
+llmpulse/models/search_console_bing_comparison_response_leads.py
 llmpulse/models/search_console_brand_split_response.py
 llmpulse/models/search_console_brand_split_response_unclassified.py
 llmpulse/models/search_console_cannibalization_response.py

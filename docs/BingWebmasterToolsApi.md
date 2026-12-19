@@ -11,11 +11,11 @@ Method | HTTP request | Description
 
 
 # **get_bing_webmaster_pages**
-> BingWebmasterListResponse get_bing_webmaster_pages(project_id, range=range, var_from=var_from, to=to, sort=sort, page=page, per_page=per_page, output=output)
+> BingWebmasterListResponse get_bing_webmaster_pages(project_id, range=range, var_from=var_from, to=to, site=site, sort=sort, page=page, per_page=per_page, output=output)
 
 Top Bing Webmaster Tools pages (Growth+)
 
-The landing pages of the project's connected Bing Webmaster Tools site in Bing Search, ranked and paginated. Each row sums the weekly figures Bing reports for the weeks whose week_ending (the Friday that closes a Bing week) falls in the window: clicks, impressions, ctr (a 0..1 fraction), avg_impression_position weighted by impressions and avg_click_position weighted by clicks (null without clicks). Bing reports only its top pages of each week, about 100, so the rows are not a complete set and never add up to /bing_webmaster/summary. weeks_covered counts the weeks found in the window and data_through is the last week_ending synced. history_current is false right after the site was changed and before its first sync: data is then empty. Requires a connected Bing Webmaster Tools site (ERR_BING_WEBMASTER_NOT_CONNECTED) and the Growth plan or above.
+The landing pages of a connected Bing Webmaster Tools site in Bing Search (site picks one of the project's sites, default the primary), ranked and paginated. Each row sums the weekly figures Bing reports for the weeks whose week_ending (the Friday that closes a Bing week) falls in the window: clicks, impressions, ctr (a 0..1 fraction), avg_impression_position weighted by impressions and avg_click_position weighted by clicks (null without clicks). Bing reports only its top pages of each week, about 100, so the rows are not a complete set and never add up to /bing_webmaster/summary. weeks_covered counts the weeks found in the window and data_through is the last week_ending synced. history_current is false right after the site was changed and before its first sync: data is then empty. Requires a connected Bing Webmaster Tools site (ERR_BING_WEBMASTER_NOT_CONNECTED) and the Growth plan or above.
 
 ### Example
 
@@ -51,6 +51,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     range = 56 # int | Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
     var_from = '2013-10-20' # date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
     to = '2013-10-20' # date | End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. (optional)
+    site = 'https://example.com/' # str | Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. (optional)
     sort = 'impressions' # str | Sort key. impressions, clicks and ctr sort descending, the two positions ascending; rows without a value sort last. (optional) (default to 'impressions')
     page = 1 # int |  (optional) (default to 1)
     per_page = 20 # int |  (optional) (default to 20)
@@ -58,7 +59,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Top Bing Webmaster Tools pages (Growth+)
-        api_response = api_instance.get_bing_webmaster_pages(project_id, range=range, var_from=var_from, to=to, sort=sort, page=page, per_page=per_page, output=output)
+        api_response = api_instance.get_bing_webmaster_pages(project_id, range=range, var_from=var_from, to=to, site=site, sort=sort, page=page, per_page=per_page, output=output)
         print("The response of BingWebmasterToolsApi->get_bing_webmaster_pages:\n")
         pprint(api_response)
     except Exception as e:
@@ -76,6 +77,7 @@ Name | Type | Description  | Notes
  **range** | **int**| Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. | [optional] 
  **var_from** | **date**| Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] 
  **to** | **date**| End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. | [optional] 
+ **site** | **str**| Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. | [optional] 
  **sort** | **str**| Sort key. impressions, clicks and ctr sort descending, the two positions ascending; rows without a value sort last. | [optional] [default to &#39;impressions&#39;]
  **page** | **int**|  | [optional] [default to 1]
  **per_page** | **int**|  | [optional] [default to 20]
@@ -107,11 +109,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_bing_webmaster_queries**
-> BingWebmasterListResponse get_bing_webmaster_queries(project_id, range=range, var_from=var_from, to=to, sort=sort, page=page, per_page=per_page, output=output)
+> BingWebmasterListResponse get_bing_webmaster_queries(project_id, range=range, var_from=var_from, to=to, site=site, sort=sort, page=page, per_page=per_page, output=output)
 
 Top Bing Webmaster Tools queries (Growth+)
 
-The Bing search queries of the project's connected Bing Webmaster Tools site, ranked and paginated. Each row sums the weekly figures Bing reports for the weeks whose week_ending (the Friday that closes a Bing week) falls in the window: clicks, impressions, ctr (a 0..1 fraction), avg_impression_position weighted by impressions and avg_click_position weighted by clicks (null without clicks). Bing reports only its top queries of each week, about 100, so the rows are not a complete set and never add up to /bing_webmaster/summary. weeks_covered counts the weeks found in the window and data_through is the last week_ending synced. history_current is false right after the site was changed and before its first sync: data is then empty. Requires a connected Bing Webmaster Tools site (ERR_BING_WEBMASTER_NOT_CONNECTED) and the Growth plan or above.
+The Bing search queries of a connected Bing Webmaster Tools site (site picks one of the project's sites, default the primary), ranked and paginated. Each row sums the weekly figures Bing reports for the weeks whose week_ending (the Friday that closes a Bing week) falls in the window: clicks, impressions, ctr (a 0..1 fraction), avg_impression_position weighted by impressions and avg_click_position weighted by clicks (null without clicks). Bing reports only its top queries of each week, about 100, so the rows are not a complete set and never add up to /bing_webmaster/summary. weeks_covered counts the weeks found in the window and data_through is the last week_ending synced. history_current is false right after the site was changed and before its first sync: data is then empty. Requires a connected Bing Webmaster Tools site (ERR_BING_WEBMASTER_NOT_CONNECTED) and the Growth plan or above.
 
 ### Example
 
@@ -147,6 +149,7 @@ with llmpulse.ApiClient(configuration) as api_client:
     range = 56 # int | Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
     var_from = '2013-10-20' # date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
     to = '2013-10-20' # date | End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. (optional)
+    site = 'https://example.com/' # str | Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. (optional)
     sort = 'impressions' # str | Sort key. impressions, clicks and ctr sort descending, the two positions ascending; rows without a value sort last. (optional) (default to 'impressions')
     page = 1 # int |  (optional) (default to 1)
     per_page = 20 # int |  (optional) (default to 20)
@@ -154,7 +157,7 @@ with llmpulse.ApiClient(configuration) as api_client:
 
     try:
         # Top Bing Webmaster Tools queries (Growth+)
-        api_response = api_instance.get_bing_webmaster_queries(project_id, range=range, var_from=var_from, to=to, sort=sort, page=page, per_page=per_page, output=output)
+        api_response = api_instance.get_bing_webmaster_queries(project_id, range=range, var_from=var_from, to=to, site=site, sort=sort, page=page, per_page=per_page, output=output)
         print("The response of BingWebmasterToolsApi->get_bing_webmaster_queries:\n")
         pprint(api_response)
     except Exception as e:
@@ -172,6 +175,7 @@ Name | Type | Description  | Notes
  **range** | **int**| Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. | [optional] 
  **var_from** | **date**| Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] 
  **to** | **date**| End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. | [optional] 
+ **site** | **str**| Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. | [optional] 
  **sort** | **str**| Sort key. impressions, clicks and ctr sort descending, the two positions ascending; rows without a value sort last. | [optional] [default to &#39;impressions&#39;]
  **page** | **int**|  | [optional] [default to 1]
  **per_page** | **int**|  | [optional] [default to 20]
@@ -203,11 +207,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_bing_webmaster_summary**
-> BingWebmasterSummaryResponse get_bing_webmaster_summary(project_id, range=range, var_from=var_from, to=to)
+> BingWebmasterSummaryResponse get_bing_webmaster_summary(project_id, range=range, var_from=var_from, to=to, site=site)
 
 Bing Webmaster Tools summary (Growth+)
 
-Bing Search clicks, impressions and ctr (a 0..1 fraction) of the project's connected Bing Webmaster Tools site over a date range, summed from the daily site totals synced once a day. Bing reports no average position in its daily totals. Synced history is retained indefinitely as daily syncs accumulate; data_through is the last day synced, and later days are missing, not zero. history_current is false right after the site was changed in Preferences > Project Settings > Connections and before its first sync: the totals are then zero and data_through and last_synced_at null. A connection whose sync_status is on_hold (Bing refused the stored API key, or the site is no longer verified) still answers from the data already synced. Requires a connected Bing Webmaster Tools site and the Growth plan or above; otherwise returns ERR_BING_WEBMASTER_NOT_CONNECTED (with meta.connect_url) or ERR_PLAN_REQUIRED.
+Bing Search clicks, impressions and ctr (a 0..1 fraction) of a connected Bing Webmaster Tools site over a date range (site picks one of the project's sites, default the primary), summed from the daily site totals synced once a day. Bing reports no average position in its daily totals. Synced history is retained indefinitely as daily syncs accumulate; data_through is the last day synced, and later days are missing, not zero. history_current is false right after the site was changed in Preferences > Project Settings > Connections and before its first sync: the totals are then zero and data_through and last_synced_at null. A connection whose sync_status is on_hold (Bing refused the stored API key, or the site is no longer verified) still answers from the data already synced. Requires a connected Bing Webmaster Tools site and the Growth plan or above; otherwise returns ERR_BING_WEBMASTER_NOT_CONNECTED (with meta.connect_url) or ERR_PLAN_REQUIRED.
 
 ### Example
 
@@ -243,10 +247,11 @@ with llmpulse.ApiClient(configuration) as api_client:
     range = 56 # int | Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
     var_from = '2013-10-20' # date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
     to = '2013-10-20' # date | End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. (optional)
+    site = 'https://example.com/' # str | Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. (optional)
 
     try:
         # Bing Webmaster Tools summary (Growth+)
-        api_response = api_instance.get_bing_webmaster_summary(project_id, range=range, var_from=var_from, to=to)
+        api_response = api_instance.get_bing_webmaster_summary(project_id, range=range, var_from=var_from, to=to, site=site)
         print("The response of BingWebmasterToolsApi->get_bing_webmaster_summary:\n")
         pprint(api_response)
     except Exception as e:
@@ -264,6 +269,7 @@ Name | Type | Description  | Notes
  **range** | **int**| Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. | [optional] 
  **var_from** | **date**| Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] 
  **to** | **date**| End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. | [optional] 
+ **site** | **str**| Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. | [optional] 
 
 ### Return type
 
@@ -291,11 +297,11 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **get_bing_webmaster_timeseries**
-> BingWebmasterTimeseriesResponse get_bing_webmaster_timeseries(project_id, range=range, var_from=var_from, to=to, granularity=granularity, output=output)
+> BingWebmasterTimeseriesResponse get_bing_webmaster_timeseries(project_id, range=range, var_from=var_from, to=to, site=site, granularity=granularity, output=output)
 
 Bing Webmaster Tools time series (Growth+)
 
-Bing Search clicks, impressions and ctr (a 0..1 fraction) of the project's connected Bing Webmaster Tools site, bucketed by day, week (starting Monday) or month from the daily site totals synced once a day. Days without synced data are left out of the series, not reported as zero. Bing reports no average position in its daily totals. Synced history is retained indefinitely as daily syncs accumulate. history_current is false right after the site was changed and before its first sync: data is then empty. Requires a connected Bing Webmaster Tools site (ERR_BING_WEBMASTER_NOT_CONNECTED) and the Growth plan or above.
+Bing Search clicks, impressions and ctr (a 0..1 fraction) of a connected Bing Webmaster Tools site (site picks one of the project's sites, default the primary), bucketed by day, week (starting Monday) or month from the daily site totals synced once a day. Days without synced data are left out of the series, not reported as zero. Bing reports no average position in its daily totals. Synced history is retained indefinitely as daily syncs accumulate. history_current is false right after the site was changed and before its first sync: data is then empty. Requires a connected Bing Webmaster Tools site (ERR_BING_WEBMASTER_NOT_CONNECTED) and the Growth plan or above.
 
 ### Example
 
@@ -331,12 +337,13 @@ with llmpulse.ApiClient(configuration) as api_client:
     range = 56 # int | Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. (optional)
     var_from = '2013-10-20' # date | Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. (optional)
     to = '2013-10-20' # date | End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. (optional)
+    site = 'https://example.com/' # str | Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. (optional)
     granularity = 'granularity_example' # str |  (optional)
     output = 'output_example' # str | Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. 'flat' returns the same metadata plus 'columns' and 'rows'; 'csv' returns those rows as text/csv. Errors are always returned as JSON. (optional)
 
     try:
         # Bing Webmaster Tools time series (Growth+)
-        api_response = api_instance.get_bing_webmaster_timeseries(project_id, range=range, var_from=var_from, to=to, granularity=granularity, output=output)
+        api_response = api_instance.get_bing_webmaster_timeseries(project_id, range=range, var_from=var_from, to=to, site=site, granularity=granularity, output=output)
         print("The response of BingWebmasterToolsApi->get_bing_webmaster_timeseries:\n")
         pprint(api_response)
     except Exception as e:
@@ -354,6 +361,7 @@ Name | Type | Description  | Notes
  **range** | **int**| Number of days to look back, today included (alternative to from/to, which win when both are given). No upper window limit; synced Bing history is retained indefinitely as daily syncs accumulate. A value that is not a plain positive number returns 422 ERR_INVALID_PARAM even beside from/to. | [optional] 
  **var_from** | **date**| Start date (YYYY-MM-DD). Without from and to, the window is the last 30 days, today included; with only to, from is 30 days before today. | [optional] 
  **to** | **date**| End date (YYYY-MM-DD), inclusive. Defaults to today. data_through in the response says how far the synced data reaches. | [optional] 
+ **site** | **str**| Which connected Bing Webmaster Tools site to read, its siteUrl exactly as connected (bing_webmaster.sites in /dimensions/projects/{id} lists them). Omit it for the primary site. A site the project has not connected returns 422 ERR_INVALID_PARAM naming the connected sites. | [optional] 
  **granularity** | **str**|  | [optional] 
  **output** | **str**| Rectangular output for BI tools (Tableau, Excel, Sheets, ELT). Omit for the default nested JSON. &#39;flat&#39; returns the same metadata plus &#39;columns&#39; and &#39;rows&#39;; &#39;csv&#39; returns those rows as text/csv. Errors are always returned as JSON. | [optional] 
 
