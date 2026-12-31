@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **name** | **str** |  | [optional] 
-**domains** | **List[str]** | Domains whose citations count as this competitor&#39;s, matched like the brand&#39;s &#x60;domains&#x60;. | [optional] 
-**aliases** | **List[str]** |  | [optional] 
+**domains** | **List[str]** | Domains whose citations count as this competitor&#39;s, matched like the brand&#39;s &#x60;domains&#x60;. Only the first 10 are used. | [optional] 
+**aliases** | **List[str]** | Other names of the competitor. Only the first 10 are used; any others are dropped without an error. | [optional] 
 
 ## Example
 

@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **metrics** | **List[str]** | Requested metrics after alias resolution (mention_rate is echoed as visibility) | [optional] 
 **granularity** | **str** | day, week or month | [optional] 
-**model** | **str** | The model filter, or null when absent or not enabled for the account | [optional] 
+**model** | **str** | The model filter, or null when absent or not enabled for the project | [optional] 
 **collection_id** | **str** | The collection_id parameter as sent (one id or a comma-separated list) | [optional] 
 **collection_ids** | **List[int]** |  | [optional] 
 **domains** | **List[str]** |  | [optional] 
