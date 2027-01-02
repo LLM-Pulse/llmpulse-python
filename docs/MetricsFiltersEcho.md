@@ -23,6 +23,8 @@ Name | Type | Description | Notes
 **query** | **str** | Only present when a query filter was given | [optional] 
 **source_type** | **str** | Only present when a source_type filter was given | [optional] 
 **inline_only** | **bool** | Only present when inline_only&#x3D;true was given | [optional] 
+**site_kind** | **str** | Only present when a site_kind filter was given | [optional] 
+**owner_type** | **str** | Only present when an owner_type filter was given | [optional] 
 
 ## Example
 

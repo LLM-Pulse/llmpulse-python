@@ -21,6 +21,10 @@ Name | Type | Description | Notes
 **query** | **str** |  | [optional] 
 **source_type** | **str** |  | [optional] 
 **inline_only** | **bool** |  | [optional] 
+**site_kind** | **str** |  | [optional] 
+**owner_type** | **str** |  | [optional] 
+**page_kind** | **str** |  | [optional] 
+**authorship** | **str** |  | [optional] 
 **sentiment** | **str** |  | [optional] 
 **content_gap** | **str** |  | [optional] 
 

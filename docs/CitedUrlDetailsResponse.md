@@ -11,6 +11,10 @@ Name | Type | Description | Notes
 **normalized_url** | **str** |  | 
 **domain** | **str** |  | 
 **host** | **str** |  | 
+**page_kind** | **str** | Cited page kind; null until classified | [optional] 
+**authorship** | **str** | Cited page authorship; null until classified | [optional] 
+**site_kind** | **str** | Domain site kind; null until classified | [optional] 
+**owner_type** | **str** | Domain owner type; null until classified | [optional] 
 **stats** | [**CitedUrlDetailsResponseStats**](CitedUrlDetailsResponseStats.md) |  | 
 **urls** | **List[Optional[str]]** | Up to 20 spellings of the URL as cited, alphabetically | 
 **page_details** | [**CitationPageDetails**](CitationPageDetails.md) |  | 

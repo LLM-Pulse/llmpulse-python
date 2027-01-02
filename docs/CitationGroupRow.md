@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **source_id** | **int** | The group&#39;s first citation | 
 **view** | **str** | url, domain or host | 
 **key** | **str** | The URL as cited, the domain or the host | 
+**site_kind** | **str** | Domain site kind; null until classified | [optional] 
+**owner_type** | **str** | Domain owner type; null until classified | [optional] 
 **total_responses** | **int** | Answers citing it | 
 **total_citations** | **int** |  | 
 **citation_rate** | **float** | total_responses as a percentage (0-100) of citation_rate_denominator | 
@@ -20,6 +22,8 @@ Name | Type | Description | Notes
 **url** | **str** | url view only. The URL as cited | [optional] 
 **url_sha256** | **str** | url view only. Key of the cited page, shared by the URL&#39;s variants | [optional] 
 **normalized_url** | **str** | url view only | [optional] 
+**page_kind** | **str** | url view only. Cited page kind; null until classified | [optional] 
+**authorship** | **str** | url view only. Cited page authorship; null until classified | [optional] 
 **page_cache** | [**CitationPageCache**](CitationPageCache.md) |  | [optional] 
 **page_mentions** | [**CitationPageMentions**](CitationPageMentions.md) |  | [optional] 
 **domain** | **str** | domain view only | [optional] 
